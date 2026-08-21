@@ -5,6 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: "/", // أضف هذا السطر لحل مشكلة مسارات أصول البناء (Assets)
   server: {
     host: "::",
     port: 8080,
