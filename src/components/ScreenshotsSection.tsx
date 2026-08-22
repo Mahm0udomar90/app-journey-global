@@ -10,19 +10,25 @@ import screenshot4 from '@/assets/screenshots/screenshot-4.jpg';
 import screenshot5 from '@/assets/screenshots/screenshot-5.jpg';
 import screenshot6 from '@/assets/screenshots/screenshot-6.jpg';
 import screenshot7 from '@/assets/screenshots/screenshot-7.jpg';
+import screenshot8 from '@/assets/screenshots/screenshot-8.jpg';
+import screenshot9 from '@/assets/screenshots/screenshot-9.jpg';
+import screenshot10 from '@/assets/screenshots/screenshot-10.jpg';
 
 interface ScreenshotsSectionProps {
   lang: Lang;
 }
 
 const screenshots = [
-  { src: screenshot1, alt: 'Prayer Times' },
-  { src: screenshot2, alt: 'Hijri Calendar' },
-  { src: screenshot3, alt: 'Qibla Compass' },
-  { src: screenshot4, alt: 'Features Overview' },
-  { src: screenshot5, alt: 'App Overview' },
-  { src: screenshot6, alt: 'App in Use' },
-  { src: screenshot7, alt: 'Moon Phases & Calendar' },
+  { src: screenshot1, alt: { ar: 'الشاشة الرئيسية', en: 'Home Screen' } },
+  { src: screenshot2, alt: { ar: 'المصحف الشريف', en: 'The Holy Mushaf' } },
+  { src: screenshot3, alt: { ar: 'بوصلة القبلة', en: 'Qibla Compass' } },
+  { src: screenshot4, alt: { ar: 'مخطط حفظ القرآن', en: 'Quran Memorization Plan' } },
+  { src: screenshot5, alt: { ar: 'أسماء الله الحسنى', en: 'The 99 Names of Allah' } },
+  { src: screenshot6, alt: { ar: 'السبحة الإلكترونية', en: 'Digital Tasbih' } },
+  { src: screenshot7, alt: { ar: 'المكتبة الإسلامية', en: 'Islamic Library' } },
+  { src: screenshot8, alt: { ar: 'كتب الحديث', en: 'Hadith Books' } },
+  { src: screenshot9, alt: { ar: 'الأذكار', en: 'Azkar' } },
+  { src: screenshot10, alt: { ar: 'المساعد الإسلامي الذكي', en: 'Smart Islamic Assistant' } },
 ];
 
 const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
@@ -117,7 +123,7 @@ const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
                     )}
                     <img
                       src={shot.src}
-                      alt={shot.alt}
+                      alt={shot.alt[lang]}
                       className="w-48 md:w-64 h-auto rounded-3xl object-cover"
                       loading="lazy"
                     />
