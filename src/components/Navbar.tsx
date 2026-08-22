@@ -25,6 +25,7 @@ const Navbar = ({ lang, onToggleLang }: NavbarProps) => {
   const links = [
     { href: '/#home', label: tr.nav.home },
     { href: '/#features', label: tr.nav.features },
+    { href: '/#assistant', label: tr.assistant.title },
     { href: '/#download', label: tr.nav.download },
     { href: '/contact', label: tr.nav.contact || 'تواصل معنا' },
   ];
