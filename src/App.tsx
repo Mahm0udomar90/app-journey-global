@@ -12,6 +12,7 @@ import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Ramadan from "./pages/Ramadan.tsx";
+import Recitations from "./pages/Recitations.tsx";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,13 @@ const App = () => {
     </>
   );
 
+  const recitations = (
+    <>
+      <PageMeta page="recitations" lang={lang} />
+      <Recitations lang={lang} />
+    </>
+  );
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -59,6 +67,8 @@ const App = () => {
           <Route path="/en/contact" element={contact} />
           <Route path="/ramadan/:city?" element={<RamadanRoute lang={lang} />} />
           <Route path="/en/ramadan/:city?" element={<RamadanRoute lang={lang} />} />
+          <Route path="/recitations" element={recitations} />
+          <Route path="/en/recitations" element={recitations} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <FloatingShare lang={lang} desktopOnly={pathname.includes("/ramadan")} />

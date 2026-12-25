@@ -5,11 +5,11 @@ export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 const COVER = `${SITE_URL}/sukun-cover.jpg`;
 
-type StaticPage = 'home' | 'contact';
+type StaticPage = 'home' | 'contact' | 'recitations';
 export type PageKey = StaticPage | 'ramadan' | `ramadan/${string}`;
 
 /** Every page of the site: the build writes each one in both languages */
-export const PAGES: PageKey[] = ['home', 'contact', ...CITIES.map(({ slug }) => ramadanPage(slug))];
+export const PAGES: PageKey[] = ['home', 'contact', 'recitations', ...CITIES.map(({ slug }) => ramadanPage(slug))];
 
 export const pagePath = (page: PageKey, lang: Lang) =>
   `${lang === 'en' ? '/en' : ''}${page === 'home' ? '' : `/${page}`}/`;
@@ -42,6 +42,18 @@ const meta: Record<StaticPage, Record<Lang, { title: string; description: string
     en: {
       title: 'Contact Us & Data Deletion | Sukun App',
       description: 'Contact the Sukun app team with a question or suggestion, or ask to have your account and data deleted.',
+    },
+  },
+  recitations: {
+    ar: {
+      title: 'تلاوات القرآن الكريم بصوت أشهر القراء | تطبيق سكون',
+      description:
+        'تلاوات عطرة بصوت المنشاوي والحصري وعبد الباسط والعفاسي والسديس وغيرهم، مرتلة ومجوّدة. حمّل تطبيق سُكُون واستمع لقارئك المفضل.',
+    },
+    en: {
+      title: 'Quran Recitations by Famous Reciters | Sukun App',
+      description:
+        'Quran recitations by Al-Minshawi, Al-Husary, Abdul Basit, Al-Afasy, Al-Sudais and more, in Murattal and Mujawwad. Listen in the Sukun app.',
     },
   },
 };
@@ -109,7 +121,7 @@ const ramadanMeta = (page: PageKey, lang: Lang) => {
 };
 
 export const getMeta = (page: PageKey, lang: Lang) => ({
-  ...(page === 'home' || page === 'contact' ? meta[page][lang] : ramadanMeta(page, lang)),
+  ...(page in meta ? meta[page as StaticPage][lang] : ramadanMeta(page, lang)),
   canonical: `${SITE_URL}${pagePath(page, lang)}`,
 });
 

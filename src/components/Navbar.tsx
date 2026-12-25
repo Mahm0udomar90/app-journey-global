@@ -28,6 +28,7 @@ const Navbar = ({ lang }: NavbarProps) => {
   const links = [
     { href: `${home}#home`, label: tr.nav.home },
     { href: `${home}#features`, label: tr.nav.features },
+    { href: pagePath('recitations', lang), label: tr.nav.recitations },
     { href: pagePath('ramadan', lang), label: tr.nav.ramadan },
     { href: `${home}#assistant`, label: tr.assistant.title },
     { href: `${home}#download`, label: tr.nav.download },
@@ -64,12 +65,12 @@ const Navbar = ({ lang }: NavbarProps) => {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {links.map(link => (
             <Link
               key={link.href}
               to={link.href}
-              className="relative whitespace-nowrap px-2.5 lg:px-4 py-2 text-sm text-foreground/60 hover:text-primary transition-colors duration-300 group"
+              className="relative whitespace-nowrap px-2.5 xl:px-4 py-2 text-sm text-foreground/60 hover:text-primary transition-colors duration-300 group"
             >
               {link.label}
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-primary group-hover:w-3/4 transition-all duration-300" />
@@ -93,7 +94,7 @@ const Navbar = ({ lang }: NavbarProps) => {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={isRtl ? 'القائمة' : 'Menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden text-foreground/70 hover:text-primary transition-colors"
+            className="lg:hidden text-foreground/70 hover:text-primary transition-colors"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -107,7 +108,7 @@ const Navbar = ({ lang }: NavbarProps) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-glass border-t border-border/30 overflow-hidden"
+            className="lg:hidden bg-glass border-t border-border/30 overflow-hidden"
           >
             <div className="container mx-auto px-6 py-4 flex flex-col gap-3">
               {links.map(link => (
