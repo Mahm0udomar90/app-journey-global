@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-const { headTags, pagePath, render, sitemap } = await import('../dist-ssr/entry-server.js');
+const { headTags, pagePath, PAGES, render, sitemap } = await import('../dist-ssr/entry-server.js');
 const base = process.env.BASE_PATH || '/';
 const template = readFileSync('dist/index.html', 'utf8');
 
@@ -16,7 +16,7 @@ const write = (file, path, page, lang) => {
   writeFileSync(file, html);
 };
 
-for (const page of ['home', 'contact']) {
+for (const page of PAGES) {
   for (const lang of ['ar', 'en']) {
     const path = pagePath(page, lang);
     write(`dist${path}index.html`, path, page, lang);

@@ -13,8 +13,8 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  // Bundled into the build-time renderer, because Node cannot load it directly
-  ssr: { noExternal: ["react-router-dom"] },
+  // Bundled into the build-time renderer, because Node cannot load them directly
+  ssr: { noExternal: ["react-router-dom", "adhan"] },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {

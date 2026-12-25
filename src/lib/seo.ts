@@ -1,16 +1,27 @@
 import type { Lang } from '@/lib/i18n';
+import { CITIES, ramadanPage } from '@/lib/ramadan';
 
 export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 const COVER = `${SITE_URL}/sukun-cover.jpg`;
 
-export type PageKey = 'home' | 'contact';
+type StaticPage = 'home' | 'contact';
+export type PageKey = StaticPage | 'ramadan' | `ramadan/${string}`;
+
+/** Every page of the site: the build writes each one in both languages */
+export const PAGES: PageKey[] = ['home', 'contact', ...CITIES.map(({ slug }) => ramadanPage(slug))];
 
 export const pagePath = (page: PageKey, lang: Lang) =>
-  `${lang === 'en' ? '/en' : ''}${page === 'contact' ? '/contact' : ''}/`;
+  `${lang === 'en' ? '/en' : ''}${page === 'home' ? '' : `/${page}`}/`;
+
+/** The same page in the other language */
+export const otherLanguagePath = (pathname: string) => {
+  const path = pathname.replace(/\/*$/, '/');
+  return /^\/en\//.test(path) ? path.slice(3) : `/en${path}`;
+};
 
 // When the iPhone version is live: update the descriptions here, operatingSystem below, and the "coming soon" buttons
-const meta: Record<PageKey, Record<Lang, { title: string; description: string }>> = {
+const meta: Record<StaticPage, Record<Lang, { title: string; description: string }>> = {
   home: {
     ar: {
       title: 'سكون: مواقيت الصلاة والقبلة والأذان | تطبيق للأندرويد والآيفون',
@@ -79,8 +90,26 @@ const structuredData = (lang: Lang) => ({
   ],
 });
 
+const ramadanMeta = (page: PageKey, lang: Lang) => {
+  const city = CITIES.find(({ slug }) => ramadanPage(slug) === page) ?? CITIES[0];
+  const name = city.name[lang];
+  if (lang === 'en') {
+    return {
+      title: `Ramadan 2027 Timetable ${name} | Suhoor & Iftar Times 1448`,
+      description: `Ramadan 2027 (1448 AH) imsakiya for ${name}, Egypt: Imsak, Fajr, Maghrib and all prayer times for 30 days. Share it or download it as an image.`,
+    };
+  }
+  return {
+    title:
+      city.slug === 'cairo'
+        ? 'إمساكية رمضان 2027 – 1448 في القاهرة وكل محافظات مصر | سكون'
+        : `إمساكية رمضان 2027 – 1448 في ${name} | مواعيد السحور والإفطار`,
+    description: `إمساكية شهر رمضان 2027 – 1448 هـ في ${name}: مواعيد الإمساك والفجر والإفطار وكل الصلوات لمدة 30 يومًا. شاركها أو حمّلها صورة مجانًا.`,
+  };
+};
+
 export const getMeta = (page: PageKey, lang: Lang) => ({
-  ...meta[page][lang],
+  ...(page === 'home' || page === 'contact' ? meta[page][lang] : ramadanMeta(page, lang)),
   canonical: `${SITE_URL}${pagePath(page, lang)}`,
 });
 
@@ -124,9 +153,8 @@ export const headTags = (page: PageKey | 'notFound', lang: Lang) => {
 };
 
 export const sitemap = () => {
-  const pages: PageKey[] = ['home', 'contact'];
   const langs: Lang[] = ['ar', 'en'];
-  const urls = pages.flatMap(page =>
+  const urls = PAGES.flatMap(page =>
     langs.map(lang => {
       const alt = [...langs.map(l => [l, l] as const), ['x-default', 'ar'] as const]
         .map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${pagePath(page, l)}"/>`)

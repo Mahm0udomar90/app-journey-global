@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -7,11 +7,25 @@ import FloatingShare from "@/components/FloatingShare";
 import PageMeta from "@/components/PageMeta";
 import ScrollToHash from "@/components/ScrollToHash";
 import type { Lang } from "@/lib/i18n";
+import { CITIES, ramadanPage } from "@/lib/ramadan";
 import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Ramadan from "./pages/Ramadan.tsx";
 
 const queryClient = new QueryClient();
+
+const RamadanRoute = ({ lang }: { lang: Lang }) => {
+  const { city: slug = "cairo" } = useParams();
+  const city = CITIES.find(c => c.slug === slug);
+  if (!city) return <NotFound />;
+  return (
+    <>
+      <PageMeta page={ramadanPage(city.slug)} lang={lang} />
+      <Ramadan lang={lang} city={city} />
+    </>
+  );
+};
 
 // The router is added by main.tsx in the browser and by entry-server.tsx at build time
 const App = () => {
@@ -43,9 +57,11 @@ const App = () => {
           <Route path="/en" element={home} />
           <Route path="/contact" element={contact} />
           <Route path="/en/contact" element={contact} />
+          <Route path="/ramadan/:city?" element={<RamadanRoute lang={lang} />} />
+          <Route path="/en/ramadan/:city?" element={<RamadanRoute lang={lang} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <FloatingShare lang={lang} />
+        <FloatingShare lang={lang} desktopOnly={pathname.includes("/ramadan")} />
       </TooltipProvider>
     </QueryClientProvider>
   );

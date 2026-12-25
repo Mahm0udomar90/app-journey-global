@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lang, t } from '@/lib/i18n';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { pagePath } from '@/lib/seo';
+import { otherLanguagePath, pagePath } from '@/lib/seo';
 import sukunLogo from '@/assets/sukun-logo.png';
 
 interface NavbarProps {
@@ -16,7 +16,6 @@ const Navbar = ({ lang }: NavbarProps) => {
   const home = pagePath('home', lang);
   const { pathname } = useLocation();
   const otherLang = isRtl ? 'en' : 'ar';
-  const otherLangPath = pagePath(pathname.includes('/contact') ? 'contact' : 'home', otherLang);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -29,6 +28,7 @@ const Navbar = ({ lang }: NavbarProps) => {
   const links = [
     { href: `${home}#home`, label: tr.nav.home },
     { href: `${home}#features`, label: tr.nav.features },
+    { href: pagePath('ramadan', lang), label: tr.nav.ramadan },
     { href: `${home}#assistant`, label: tr.assistant.title },
     { href: `${home}#download`, label: tr.nav.download },
     { href: pagePath('contact', lang), label: tr.nav.contact || 'تواصل معنا' },
@@ -69,7 +69,7 @@ const Navbar = ({ lang }: NavbarProps) => {
             <Link
               key={link.href}
               to={link.href}
-              className="relative px-5 py-2 text-sm text-foreground/60 hover:text-primary transition-colors duration-300 group"
+              className="relative whitespace-nowrap px-2.5 lg:px-4 py-2 text-sm text-foreground/60 hover:text-primary transition-colors duration-300 group"
             >
               {link.label}
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-primary group-hover:w-3/4 transition-all duration-300" />
@@ -79,7 +79,7 @@ const Navbar = ({ lang }: NavbarProps) => {
 
         <div className="flex items-center gap-3">
           <Link
-            to={otherLangPath}
+            to={otherLanguagePath(pathname)}
             state={{ keepScroll: true }}
             hrefLang={otherLang}
             lang={otherLang}

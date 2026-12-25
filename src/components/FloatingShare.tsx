@@ -15,13 +15,15 @@ const ICONS = {
 
 interface FloatingShareProps {
   lang: Lang;
+  /** For pages with their own share button: show only the large-screen bar */
+  desktopOnly?: boolean;
 }
 
 const buttonClass =
   'w-11 h-11 rounded-full bg-background/90 border border-primary/40 flex items-center justify-center text-primary shadow-lg shadow-background/50 hover:bg-primary hover:text-primary-foreground hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-300';
 
 // Stays on the right edge while the page scrolls: always open on large screens, behind one button on phones
-const FloatingShare = ({ lang }: FloatingShareProps) => {
+const FloatingShare = ({ lang, desktopOnly = false }: FloatingShareProps) => {
   const [open, setOpen] = useState(false);
   const tr = t(lang).share;
   const url = encodeURIComponent(SHARE_URL);
@@ -54,7 +56,7 @@ const FloatingShare = ({ lang }: FloatingShareProps) => {
   return (
     <aside
       aria-label={tr.label}
-      className="fixed z-40 right-4 bottom-4 lg:right-3 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 flex flex-col items-center gap-2"
+      className={`${desktopOnly ? 'hidden lg:flex' : 'flex'} fixed z-40 right-4 bottom-4 lg:right-3 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 flex-col items-center gap-2`}
     >
       <span className="hidden lg:block text-xs font-semibold text-primary">{tr.short}</span>
 

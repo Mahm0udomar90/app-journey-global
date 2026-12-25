@@ -2,7 +2,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import App from "./App.tsx";
 
-export { headTags, pagePath, sitemap } from "@/lib/seo";
+export { headTags, pagePath, PAGES, sitemap } from "@/lib/seo";
 
 export const render = (path: string, basename: string) =>
   renderToString(

@@ -7,6 +7,7 @@ export const translations = {
       features: 'المميزات',
       download: 'تحميل',
       contact: 'تواصل معنا',
+      ramadan: 'إمساكية رمضان',
       language: 'English',
     },
     hero: {
@@ -254,6 +255,7 @@ export const translations = {
       features: 'Features',
       download: 'Download',
       contact: 'Contact',
+      ramadan: 'Ramadan',
       language: 'العربية',
     },
     hero: {
