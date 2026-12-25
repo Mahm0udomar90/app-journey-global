@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Star } from 'lucide-react';
 import { Lang, t } from '@/lib/i18n';
 
 import screenshot1 from '@/assets/screenshots/screenshot-1.jpg';
@@ -10,6 +11,9 @@ interface HeroSectionProps {
 }
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
+
+// From the app's Google Play page (25 Dec 2026). Update when the numbers there change
+const PLAY_RATING = '4.8';
 
 const HeroSection = ({ lang }: HeroSectionProps) => {
   const tr = t(lang);
@@ -110,6 +114,24 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                 {tr.hero.comingSoon}
               </div>
             </motion.div>
+
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span className="block text-lg font-semibold text-foreground/90">{tr.hero.joinUsers}</span>
+              <span className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-foreground/60">
+                <span className="inline-flex items-center gap-1 text-primary font-semibold">
+                  <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                  {PLAY_RATING}
+                </span>
+                <span>{tr.hero.ratingSource}</span>
+                <span aria-hidden="true">•</span>
+                <span>{tr.hero.downloads}</span>
+              </span>
+            </a>
           </motion.div>
 
           {/* Floating screenshots showcase */}

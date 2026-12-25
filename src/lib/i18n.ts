@@ -15,6 +15,9 @@ export const translations = {
       description: 'تجربة روحانية هادئة — مواقيت الصلاة، اتجاه القبلة، ختمة القرآن، تصحيح التلاوة بالذكاء الاصطناعي، وأكثر من 20 مميزة إسلامية في مكان واحد.',
       downloadNow: 'حمّل الآن',
       comingSoon: 'قريباً',
+      joinUsers: 'انضم إلى آلاف المستخدمين',
+      ratingSource: 'على Google Play',
+      downloads: 'أكثر من 5,000 تحميل',
     },
     features: {
       title: 'كل ما تحتاجه في تطبيق واحد',
@@ -241,6 +244,9 @@ export const translations = {
       description: 'A calm spiritual experience — prayer times, Qibla direction, Quran Khatma tracking, AI recitation correction, and 20+ Islamic features all in one place.',
       downloadNow: 'Download Now',
       comingSoon: 'Coming Soon',
+      joinUsers: 'Join thousands of users',
+      ratingSource: 'on Google Play',
+      downloads: '5,000+ downloads',
     },
     features: {
       title: 'Everything You Need in One App',
