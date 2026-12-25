@@ -55,10 +55,11 @@ const dateText = (start: number, lang: Lang) =>
 
 export const seasonText = {
   ar: {
-    countdown: 'العد التنازلي لشهر رمضان',
     dua: 'اللهم بلّغنا رمضان',
+    left: 'باقٍ',
+    tomorrow: 'رمضان غدًا',
+    nights: 'قمر لكل ليلة، حتى هلال رمضان',
     days: (n: number) => (n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا'),
-    units: { hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية' },
     date: (start: number, year: number) => `أول رمضان ${year} هـ: ${dateText(start, 'ar')} فلكيًا، والموعد النهائي حسب رؤية الهلال.`,
     timetable: 'إمساكية رمضان',
     ramadan: 'رمضان كريم',
@@ -75,10 +76,11 @@ export const seasonText = {
     },
   },
   en: {
-    countdown: 'Countdown to Ramadan',
     dua: 'O Allah, let us reach Ramadan',
+    left: 'Ramadan in',
+    tomorrow: 'Ramadan is tomorrow',
+    nights: 'A moon for each night until the crescent of Ramadan',
     days: () => 'days',
-    units: { hours: 'hours', minutes: 'minutes', seconds: 'seconds' },
     date: (start: number, year: number) => `1 Ramadan ${year} AH: ${dateText(start, 'en')} by calculation. The moon sighting decides the final date.`,
     timetable: 'Ramadan timetable',
     ramadan: 'Ramadan Kareem',

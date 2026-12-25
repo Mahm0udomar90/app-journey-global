@@ -1,66 +1,27 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import RamadanCountdown from '@/components/RamadanCountdown';
 import { Crescent, Lantern, Skyline } from '@/components/SeasonArt';
 import type { Lang } from '@/lib/i18n';
-import { daysUntil, seasonText, timeLeft, type Season } from '@/lib/season';
+import { seasonText, type Season } from '@/lib/season';
 import { pagePath } from '@/lib/seo';
 
 const goldText = 'bg-gradient-to-b from-[#FFF3B8] via-[#FFE08A] to-[#D9A93A] bg-clip-text text-transparent';
-
-const Tile = ({ value, label, large = false }: { value: string; label: string; large?: boolean }) => (
-  <div>
-    <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#E6C25A]/60 bg-[linear-gradient(#1D2A55,#141D40_50%,#0D1430_50%,#141D40)] ${
-        large ? 'h-32 sm:h-40' : 'h-20 sm:h-28'
-      }`}
-    >
-      <span
-        key={value}
-        className={`salawat-digit font-sans font-black tabular-nums leading-none ${large ? 'text-7xl sm:text-8xl' : 'text-4xl sm:text-6xl'} ${goldText}`}
-      >
-        {value}
-      </span>
-      <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-black/60" />
-    </div>
-    <span className={`mt-2 block text-[#DCE1F5] ${large ? 'text-2xl font-bold' : 'text-base sm:text-lg'}`}>{label}</span>
-  </div>
-);
-
-/** Whole days until one day is left, then hours, minutes and seconds */
-const Countdown = ({ start, lang }: { start: number; lang: Lang }) => {
-  const tr = seasonText[lang];
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const days = daysUntil(start, now);
-  const left = timeLeft(start, now);
-  return (
-    <>
-      <p className="sr-only">{tr.pill.countdown(days)}</p>
-      <div aria-hidden="true" className="mt-6">
-        {days > 1 ? (
-          <div className="mx-auto w-48 sm:w-60">
-            <Tile large value={String(days)} label={tr.days(days)} />
-          </div>
-        ) : (
-          <div className="mx-auto grid max-w-md grid-cols-3 gap-2 sm:gap-4">
-            {(['hours', 'minutes', 'seconds'] as const).map(unit => (
-              <Tile key={unit} value={String(left[unit]).padStart(2, '0')} label={tr.units[unit]} />
-            ))}
-          </div>
-        )}
-      </div>
-    </>
-  );
-};
 
 const CONFETTI = ['#FFD66B', '#FF8A5C', '#7FE0C3', '#FFFFFF', '#FF9FB2'];
 
 const SeasonSection = ({ lang, season }: { lang: Lang; season: Season }) => {
   const tr = seasonText[lang];
   const isEid = season.kind === 'eid';
+
+  if (season.kind === 'countdown') {
+    return (
+      <section id="season" className="relative py-16" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="container mx-auto px-4 sm:px-6">
+          <RamadanCountdown lang={lang} start={season.start} hijriYear={season.hijriYear} />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="season" className="relative py-16" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -89,14 +50,6 @@ const SeasonSection = ({ lang, season }: { lang: Lang; season: Season }) => {
           <Skyline className={`absolute inset-x-0 bottom-0 h-24 w-full sm:h-32 ${isEid ? 'text-[#052420]' : 'text-[#070B1F]'}`} />
 
           <div className="relative pb-32 sm:pb-40">
-            {season.kind === 'countdown' && (
-              <>
-                <h2 className={`text-3xl font-bold leading-[1.6] sm:text-5xl sm:leading-[1.5] ${goldText}`}>{tr.countdown}</h2>
-                <p className="text-xl text-[#FFE9A8]">{tr.dua}</p>
-                <Countdown start={season.start} lang={lang} />
-                <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#DCE1F5]">{tr.date(season.start, season.hijriYear)}</p>
-              </>
-            )}
             {season.kind === 'ramadan' && (
               <>
                 <h2 className={`text-5xl font-bold leading-[1.6] sm:text-7xl sm:leading-[1.5] ${goldText}`}>{tr.ramadan}</h2>
