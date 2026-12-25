@@ -13,14 +13,14 @@ export const pagePath = (page: PageKey, lang: Lang) =>
 const meta: Record<PageKey, Record<Lang, { title: string; description: string }>> = {
   home: {
     ar: {
-      title: 'سكون: مواقيت الصلاة والقبلة والأذان والقرآن | تطبيق إسلامي شامل',
+      title: 'سكون: مواقيت الصلاة والقبلة والأذان | تطبيق للأندرويد والآيفون',
       description:
-        'تطبيق سُكُون المجاني: مواقيت صلاة دقيقة، القبلة، الأذان، القرآن والأذكار في مكان واحد. متاح الآن على Google Play للأندرويد، وقريبًا على App Store للآيفون.',
+        'تطبيق سُكُون على Google Play، وقريبًا على App Store. مواقيت صلاة دقيقة، القبلة، الأذان، القرآن الكريم والأذكار في تطبيق واحد مجاني.',
     },
     en: {
-      title: 'Sukun: Prayer Times, Qibla, Athan & Quran App',
+      title: 'Sukun: Prayer Times, Qibla & Athan App | Android & iPhone',
       description:
-        'Free Islamic app with accurate prayer times, Qibla, Athan, Quran and Azkar. Available now on Google Play for Android, coming soon to the App Store for iPhone.',
+        'Sukun is on Google Play and coming soon to the App Store. Accurate prayer times, Qibla, Athan, the Holy Quran and Azkar in one free app.',
     },
   },
   contact: {
