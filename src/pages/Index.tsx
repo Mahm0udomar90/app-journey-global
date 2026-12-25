@@ -1,6 +1,8 @@
 import { Lang } from '@/lib/i18n';
+import { useSeason } from '@/lib/season';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import SeasonSection from '@/components/SeasonSection';
 import SalawatSection from '@/components/SalawatSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import ScreenshotsSection from '@/components/ScreenshotsSection';
@@ -14,6 +16,8 @@ interface IndexProps {
 }
 
 const Index = ({ lang }: IndexProps) => {
+  const season = useSeason();
+
   return (
     <div className="min-h-screen bg-background grain relative lg:max-[1535px]:[&_section_.container]:px-20">
       {/* Ambient background effects */}
@@ -23,7 +27,13 @@ const Index = ({ lang }: IndexProps) => {
       </div>
 
       <Navbar lang={lang} />
-      <HeroSection lang={lang} />
+      <HeroSection lang={lang} season={season} />
+      {season && (
+        <>
+          <div className="section-divider mx-auto max-w-4xl" />
+          <SeasonSection lang={lang} season={season} />
+        </>
+      )}
       <div className="section-divider mx-auto max-w-4xl" />
       <SalawatSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />

@@ -318,3 +318,83 @@
     animation: none;
   }
 }
+
+/* Ramadan: a warm night-blue sky instead of the usual dark teal, on every page */
+html.ramadan {
+  --background: 232 48% 10%;
+  --card: 233 40% 15%;
+  --popover: 233 40% 15%;
+  --muted: 233 32% 18%;
+  --border: 233 30% 24%;
+  --input: 233 30% 24%;
+  --navy: 232 48% 8%;
+  --navy-light: 234 38% 17%;
+  --primary: 42 88% 60%;
+  --gold: 42 88% 60%;
+  --gold-light: 45 95% 76%;
+}
+
+html.ramadan body {
+  background: hsl(var(--background));
+}
+
+/* Room for the lights, which hang right above the text */
+html.ramadan main {
+  padding-top: 9.5rem;
+}
+
+@media (max-width: 1023px) {
+  html.ramadan #home {
+    padding-top: 8.5rem;
+  }
+}
+
+.season-swing {
+  transform-origin: 50% 0;
+  animation: season-swing 5s ease-in-out infinite alternate;
+}
+
+.season-flame {
+  animation: season-flame 2.4s ease-in-out infinite alternate;
+}
+
+.season-bulb {
+  animation: season-flame 1.6s ease-in-out infinite alternate;
+}
+
+.season-confetti {
+  animation: season-confetti 12s linear infinite;
+}
+
+@keyframes season-swing {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes season-flame {
+  from {
+    opacity: 0.45;
+  }
+}
+
+@keyframes season-confetti {
+  to {
+    transform: translateY(640px) rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-swing,
+  .season-flame,
+  .season-bulb {
+    animation: none;
+  }
+
+  .season-confetti {
+    display: none;
+  }
+}

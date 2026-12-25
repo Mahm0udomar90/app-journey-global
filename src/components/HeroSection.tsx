@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Moon, Star } from 'lucide-react';
 import { Lang, t } from '@/lib/i18n';
+import { daysUntil, seasonText, type Season } from '@/lib/season';
 
 import screenshot1 from '@/assets/screenshots/screenshot-1.webp';
 import screenshot2 from '@/assets/screenshots/screenshot-2.webp';
@@ -8,6 +9,7 @@ import screenshot3 from '@/assets/screenshots/screenshot-3.webp';
 
 interface HeroSectionProps {
   lang: Lang;
+  season: Season | null;
 }
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
@@ -21,7 +23,7 @@ const rand = (seed: number) => {
   return Math.round((x - Math.floor(x)) * 1000) / 1000;
 };
 
-const HeroSection = ({ lang }: HeroSectionProps) => {
+const HeroSection = ({ lang, season }: HeroSectionProps) => {
   const tr = t(lang);
   const isRtl = lang === 'ar';
 
@@ -78,9 +80,26 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                 className="ornament-line"
                 style={{ justifyContent: isRtl ? 'flex-end' : 'flex-start' }}
               >
-                <span className="text-xs uppercase tracking-[0.3em] text-primary/70 font-medium">
-                  {isRtl ? '✦ تطبيق روحاني ✦' : '✦ Spiritual App ✦'}
-                </span>
+                {season ? (
+                  // Takes the place of the line below
+                  <a
+                    href="#season"
+                    onClick={e => {
+                      e.preventDefault();
+                      document.getElementById('season')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="-mt-2.5 mb-3 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-1 text-base font-bold leading-normal text-primary transition-colors hover:bg-primary/20"
+                  >
+                    <Moon className="h-4 w-4 fill-current" aria-hidden="true" />
+                    {season.kind === 'countdown'
+                      ? seasonText[lang].pill.countdown(daysUntil(season.start, new Date()))
+                      : seasonText[lang].pill[season.kind]}
+                  </a>
+                ) : (
+                  <span className="text-xs uppercase tracking-[0.3em] text-primary/70 font-medium">
+                    {isRtl ? '✦ تطبيق روحاني ✦' : '✦ Spiritual App ✦'}
+                  </span>
+                )}
               </motion.div>
 
               <h1 className="space-y-3">

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -5,9 +6,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import FloatingShare from "@/components/FloatingShare";
 import PageMeta from "@/components/PageMeta";
+import RamadanDecor from "@/components/RamadanDecor";
 import ScrollToHash from "@/components/ScrollToHash";
 import type { Lang } from "@/lib/i18n";
 import { CITIES, ramadanPage } from "@/lib/ramadan";
+import { useSeason } from "@/lib/season";
 import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -33,6 +36,12 @@ const App = () => {
   const { pathname } = useLocation();
   // The language comes from the address, so each language has pages search engines can find
   const lang: Lang = /^\/en(\/|$)/.test(pathname) ? "en" : "ar";
+
+  // During Ramadan the whole site changes its colours (index.css) and puts up lights
+  const isRamadan = useSeason()?.kind === "ramadan";
+  useEffect(() => {
+    document.documentElement.classList.toggle("ramadan", isRamadan);
+  }, [isRamadan]);
 
   const home = (
     <>
@@ -60,6 +69,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <ScrollToHash />
+        {isRamadan && <RamadanDecor />}
         <Routes>
           <Route path="/" element={home} />
           <Route path="/en" element={home} />

@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/i18n';
 export const HIJRI_YEAR = 1448;
 export const GREGORIAN_YEAR = 2027;
 /** 1 Ramadan by astronomical calculation: Monday 8 February 2027. The moon sighting decides the real date. */
-const FIRST_DAY = Date.UTC(2027, 1, 8);
+export const FIRST_DAY = Date.UTC(2027, 1, 8);
 
 const DAY = 86_400_000;
 const EGYPT_UTC_OFFSET = 2 * 3_600_000; // Ramadan falls in winter time
