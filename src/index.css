@@ -286,3 +286,35 @@
     display: none;
   }
 }
+
+/* Salawat challenge counter */
+.salawat-tile {
+  animation: salawat-glow 2s ease-in-out infinite alternate;
+}
+
+.salawat-digit {
+  animation: salawat-flip 0.35s ease-out;
+}
+
+@keyframes salawat-glow {
+  from {
+    box-shadow: 0 0 8px rgba(230, 194, 90, 0.2);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(230, 194, 90, 0.45);
+  }
+}
+
+@keyframes salawat-flip {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salawat-tile,
+  .salawat-digit {
+    animation: none;
+  }
+}

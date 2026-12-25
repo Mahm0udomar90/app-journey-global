@@ -18,6 +18,16 @@ export const translations = {
       joinUsers: 'انضم إلى آلاف المستخدمين',
       ratingSource: 'على Google Play',
     },
+    salawat: {
+      goal: 'الهدف:',
+      participants: 'مشارك',
+      join: 'اللهم صلِّ على محمد ﷺ — شارك',
+      once: 'كل مستخدم يشارك مرة واحدة فقط',
+      dialogTitle: 'حمّل تطبيق سُكُون للمشاركة',
+      dialogText: 'المشاركة في التحدي من داخل التطبيق. حمّله مجانًا واضغط «شارك» لتُحتسب مشاركتك في المليون.',
+      downloadFrom: 'حمّل من',
+      soon: 'قريبًا على',
+    },
     features: {
       title: 'كل ما تحتاجه في تطبيق واحد',
       subtitle: 'أكثر من 20 مميزة روحانية في تطبيق سُكُون، اختر فئة لاستكشافها',
@@ -254,6 +264,16 @@ export const translations = {
       comingSoon: 'Coming Soon',
       joinUsers: 'Join thousands of users',
       ratingSource: 'on Google Play',
+    },
+    salawat: {
+      goal: 'Goal:',
+      participants: 'participants',
+      join: 'Join and send salawat ﷺ',
+      once: 'One participation per user',
+      dialogTitle: 'Download Sukun to take part',
+      dialogText: 'You join the challenge inside the app. Download it for free and tap “Join” to be counted toward the million.',
+      downloadFrom: 'Download from',
+      soon: 'Coming soon on',
     },
     features: {
       title: 'Everything You Need in One App',
