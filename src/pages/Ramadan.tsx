@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Download, LocateFixed, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import Footer from '@/components/Footer';
@@ -269,13 +269,6 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
           </table>
         </div>
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-bold text-primary">{tr.notesTitle}</h2>
-          <ul className="mt-3 list-disc space-y-2 ps-6 text-base leading-relaxed text-foreground/80">
-            {(city.timeZone ? [tr.abroadNote, ...tr.notes.slice(1, 3)] : tr.notes).map(note => <li key={note}>{note}</li>)}
-          </ul>
-        </section>
-
         <section className="mt-10 flex flex-col items-center gap-5 rounded-3xl bg-glass-premium p-7 text-center sm:flex-row sm:justify-between sm:text-start">
           <div>
             <h2 className="text-2xl font-bold text-primary">{tr.appTitle}</h2>
@@ -290,24 +283,6 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
             {tr.appButton}
           </a>
         </section>
-
-        <nav className="mt-12" aria-label={tr.allTitle}>
-          <h2 className="text-2xl font-bold text-primary">{tr.allTitle}</h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {CITIES.map(({ slug, name }) => (
-              <li key={slug}>
-                <Link
-                  to={pagePath(ramadanPage(slug), lang)}
-                  onClick={() => setHere(null)}
-                  aria-current={!here && slug === pageCity.slug ? 'page' : undefined}
-                  className="block rounded-full border border-primary/25 px-4 py-2 text-foreground/80 transition-colors hover:bg-primary/10 hover:text-primary aria-[current=page]:border-primary aria-[current=page]:text-primary"
-                >
-                  {name[lang]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </main>
 
       <Footer lang={lang} />
