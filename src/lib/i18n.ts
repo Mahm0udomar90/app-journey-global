@@ -17,7 +17,6 @@ export const translations = {
       comingSoon: 'قريباً',
       joinUsers: 'انضم إلى آلاف المستخدمين',
       ratingSource: 'على Google Play',
-      downloads: 'أكثر من 5,000 تحميل',
     },
     features: {
       title: 'كل ما تحتاجه في تطبيق واحد',
@@ -246,7 +245,6 @@ export const translations = {
       comingSoon: 'Coming Soon',
       joinUsers: 'Join thousands of users',
       ratingSource: 'on Google Play',
-      downloads: '5,000+ downloads',
     },
     features: {
       title: 'Everything You Need in One App',

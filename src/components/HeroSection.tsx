@@ -128,8 +128,6 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                   {PLAY_RATING}
                 </span>
                 <span>{tr.hero.ratingSource}</span>
-                <span aria-hidden="true">•</span>
-                <span>{tr.hero.downloads}</span>
               </span>
             </a>
           </motion.div>
