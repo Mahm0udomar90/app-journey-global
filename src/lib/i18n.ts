@@ -170,6 +170,14 @@ export const translations = {
       title: 'استكشف التطبيق',
       subtitle: 'تجربة روحانية متكاملة بتصميم أنيق',
     },
+    reviews: {
+      title: 'ماذا يقول مستخدمو سُكُون',
+      source: 'على Google Play',
+      all: 'شاهد كل التقييمات على Google Play',
+      pause: 'إيقاف حركة التقييمات',
+      play: 'تشغيل حركة التقييمات',
+      note: '',
+    },
     assistant: {
       badge: 'مدعوم بالذكاء الاصطناعي',
       title: 'المساعد الإسلامي',
@@ -397,6 +405,14 @@ export const translations = {
     screenshots: {
       title: 'Explore the App',
       subtitle: 'A complete spiritual experience with elegant design',
+    },
+    reviews: {
+      title: 'What Sukun users say',
+      source: 'on Google Play',
+      all: 'See all reviews on Google Play',
+      pause: 'Pause reviews',
+      play: 'Play reviews',
+      note: 'Most reviews were translated from Arabic by Google Play.',
     },
     assistant: {
       badge: 'AI Powered',

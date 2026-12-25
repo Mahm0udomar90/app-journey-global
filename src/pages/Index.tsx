@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import ScreenshotsSection from '@/components/ScreenshotsSection';
+import ReviewsSection from '@/components/ReviewsSection';
 import AssistantSection from '@/components/AssistantSection';
 import DownloadSection from '@/components/DownloadSection';
 import Footer from '@/components/Footer';
@@ -27,6 +28,8 @@ const Index = ({ lang, onToggleLang }: IndexProps) => {
       <FeaturesSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
       <ScreenshotsSection lang={lang} />
+      <div className="section-divider mx-auto max-w-4xl" />
+      <ReviewsSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
       <AssistantSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />

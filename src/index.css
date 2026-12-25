@@ -247,3 +247,43 @@
     );
   }
 }
+
+/* Moving reviews strip */
+.reviews-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.reviews-track {
+  display: flex;
+  width: max-content;
+  animation: reviews-scroll 60s linear infinite;
+}
+
+.reviews-viewport:hover .reviews-track,
+.reviews-viewport:active .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Visitors who turned animations off get a strip they swipe themselves */
+@media (prefers-reduced-motion: reduce) {
+  .reviews-viewport {
+    overflow-x: auto;
+  }
+
+  .reviews-track {
+    animation: none;
+  }
+
+  .reviews-copy,
+  .reviews-toggle {
+    display: none;
+  }
+}
