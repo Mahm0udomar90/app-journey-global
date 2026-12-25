@@ -1,15 +1,9 @@
 import { CalculationMethod, Coordinates, HighLatitudeRule, Madhab, PrayerTimes, type CalculationParameters } from 'adhan';
 import { countryName, deviceCountry, deviceTimeZone } from '@/lib/countries';
+import { DAY, type Ramadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 
-// ── To update for next year, change these three values ──
-export const HIJRI_YEAR = 1448;
-export const GREGORIAN_YEAR = 2027;
-/** 1 Ramadan by astronomical calculation: Monday 8 February 2027. The moon sighting decides the real date. */
-export const FIRST_DAY = Date.UTC(2027, 1, 8);
-
-const DAY = 86_400_000;
-const EGYPT_UTC_OFFSET = 2 * 3_600_000; // Ramadan falls in winter time
+const EGYPT_TIME_ZONE = 'Africa/Cairo';
 const IMSAK_MINUTES = 10;
 
 export interface City {
@@ -78,12 +72,18 @@ const WEEKDAYS: Record<Lang, string[]> = {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+const clocks = new Map<string, Intl.DateTimeFormat>();
+
 /** How far a place's clocks are from UTC at one moment, in milliseconds */
-const utcOffset = (time: Date, timeZone?: string) => {
-  if (!timeZone) return EGYPT_UTC_OFFSET;
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
-  }).formatToParts(time);
+const utcOffset = (time: Date, timeZone = EGYPT_TIME_ZONE) => {
+  let formatter = clocks.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+    });
+    clocks.set(timeZone, formatter);
+  }
+  const parts = formatter.formatToParts(time);
   const get = (type: string) => Number(parts.find(p => p.type === type)?.value);
   const local = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
   return local - Math.floor(time.getTime() / 1000) * 1000;
@@ -168,12 +168,12 @@ const clock = (time: Date, timeZone?: string) => {
   return `${local.getUTCHours() % 12 || 12}:${pad(local.getUTCMinutes())}`;
 };
 
-export const timetable = (place: City, lang: Lang): RamadanDay[] => {
+export const timetable = (place: City, lang: Lang, ramadan: Ramadan): RamadanDay[] => {
   const { lat, lng, timeZone } = place;
   const coordinates = new Coordinates(lat, lng);
   const method = methodFor(place);
-  return [...Array(30)].map((_, i) => {
-    const date = new Date(FIRST_DAY + i * DAY);
+  return [...Array(ramadan.days)].map((_, i) => {
+    const date = new Date(ramadan.first + i * DAY);
     const p = new PrayerTimes(
       coordinates,
       new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
@@ -198,10 +198,10 @@ export const timetable = (place: City, lang: Lang): RamadanDay[] => {
   });
 };
 
-/** 1 to 30 during Ramadan, 0 or below before it (0 = tomorrow is day 1), above 30 after it */
-export const ramadanDayNow = ({ timeZone }: City) => {
+/** 1 or above from the first day of Ramadan, 0 or below before it (0 = tomorrow is day 1) */
+export const ramadanDayNow = ({ timeZone }: City, { first }: Ramadan) => {
   const today = Math.floor((Date.now() + utcOffset(new Date(), timeZone)) / DAY) * DAY;
-  return (today - FIRST_DAY) / DAY + 1;
+  return (today - first) / DAY + 1;
 };
 
 // Cairo is the main page, so it has one address only

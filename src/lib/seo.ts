@@ -1,5 +1,7 @@
+import { BUILD_DAY, ramadanOn, type Ramadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 import { CITIES, ramadanPage } from '@/lib/ramadan';
+import { gregorianYear } from '@/lib/ramadanText';
 
 export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
@@ -102,26 +104,29 @@ const structuredData = (lang: Lang) => ({
   ],
 });
 
-const ramadanMeta = (page: PageKey, lang: Lang) => {
+const ramadanMeta = (page: PageKey, lang: Lang, ramadan: Ramadan) => {
   const city = CITIES.find(({ slug }) => ramadanPage(slug) === page) ?? CITIES[0];
   const name = city.name[lang];
+  const year = gregorianYear(ramadan);
+  const hijri = ramadan.hijriYear;
   if (lang === 'en') {
     return {
-      title: `Ramadan 2027 Timetable ${name} | Suhoor & Iftar Times 1448`,
-      description: `Ramadan 2027 (1448 AH) imsakiya for ${name}, Egypt: Imsak, Fajr, Maghrib and all prayer times for 30 days. Share it or download it as an image.`,
+      title: `Ramadan ${year} Timetable ${name} | Suhoor & Iftar Times ${hijri}`,
+      description: `Ramadan ${year} (${hijri} AH) imsakiya for ${name}, Egypt: Imsak, Fajr, Maghrib and all prayer times for 30 days. Share it or download it as an image.`,
     };
   }
   return {
     title:
       city.slug === 'cairo'
-        ? 'إمساكية رمضان 2027 – 1448 في مصر والدول العربية والعالم | سكون'
-        : `إمساكية رمضان 2027 – 1448 في ${name} | مواعيد السحور والإفطار`,
-    description: `إمساكية شهر رمضان 2027 – 1448 هـ في ${name}: مواعيد الإمساك والفجر والإفطار وكل الصلوات لمدة 30 يومًا. شاركها أو حمّلها صورة مجانًا.`,
+        ? `إمساكية رمضان ${year} – ${hijri} في مصر والدول العربية والعالم | سكون`
+        : `إمساكية رمضان ${year} – ${hijri} في ${name} | مواعيد السحور والإفطار`,
+    description: `إمساكية شهر رمضان ${year} – ${hijri} هـ في ${name}: مواعيد الإمساك والفجر والإفطار وكل الصلوات لمدة 30 يومًا. شاركها أو حمّلها صورة مجانًا.`,
   };
 };
 
-export const getMeta = (page: PageKey, lang: Lang) => ({
-  ...(page in meta ? meta[page as StaticPage][lang] : ramadanMeta(page, lang)),
+/** The Ramadan pages name the coming year: the build day's in the written file, today's in the browser */
+export const getMeta = (page: PageKey, lang: Lang, day = BUILD_DAY) => ({
+  ...(page in meta ? meta[page as StaticPage][lang] : ramadanMeta(page, lang, ramadanOn(day))),
   canonical: `${SITE_URL}${pagePath(page, lang)}`,
 });
 

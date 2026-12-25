@@ -6,6 +6,7 @@ import { componentTagger } from "lovable-tagger";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   base: process.env.BASE_PATH || "/", // أضف هذا السطر لحل مشكلة مسارات أصول البناء (Assets)
+  define: { __BUILD_DAY__: Math.floor(Date.now() / 86_400_000) * 86_400_000 },
   server: {
     host: "::",
     port: 8080,

@@ -4,6 +4,7 @@ import path from "path";
 
 export default defineConfig({
   plugins: [react()],
+  define: { __BUILD_DAY__: Date.UTC(2026, 11, 25) },
   test: {
     environment: "jsdom",
     globals: true,

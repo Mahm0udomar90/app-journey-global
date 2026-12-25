@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { COUNTRIES, countryName, visitorPlace } from '@/lib/countries';
+import { useRamadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 import { CITIES, COLUMNS, placeAt, ramadanDayNow, ramadanPage, timetable, type City } from '@/lib/ramadan';
 import { drawTimetable } from '@/lib/ramadanImage';
@@ -25,10 +26,11 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
   const tr = ramadanText[lang];
   const isRtl = lang === 'ar';
   const navigate = useNavigate();
+  const ramadan = useRamadan();
   const [here, setHere] = useState<City | null>(null);
   const [locating, setLocating] = useState(false);
   const city = here ?? pageCity;
-  const days = useMemo(() => timetable(city, lang), [city, lang]);
+  const days = useMemo(() => timetable(city, lang, ramadan), [city, lang, ramadan]);
   const [today, setToday] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const cityName = city.name[lang];
@@ -38,7 +40,7 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
   const listed = !city.exact && cities.some(({ slug }) => slug === city.slug);
 
   // Set in the browser only, because the page itself is written once at build time
-  useEffect(() => setToday(ramadanDayNow(city)), [city]);
+  useEffect(() => setToday(ramadanDayNow(city, ramadan)), [city, ramadan]);
 
   const locate = (silent = false) => {
     if (!navigator.geolocation) {
@@ -86,15 +88,15 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
     if (place) show(place);
   };
 
-  const inRamadan = today !== null && today >= 1 && today <= 30;
+  const inRamadan = today !== null && today >= 1 && today <= days.length;
   const shown = days[inRamadan ? today - 1 : 0];
-  const status = today === null || today > 30 ? null : inRamadan ? tr.today(today) : tr.before(1 - today);
+  const status = today === null || today > days.length ? null : inRamadan ? tr.today(today) : tr.before(1 - today);
 
   const save = (blob: Blob) => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `sukun-ramadan-1448-${city.slug}.png`;
+    link.download = `sukun-ramadan-${ramadan.hijriYear}-${city.slug}.png`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -105,7 +107,7 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
     if (busy) return;
     setBusy(true);
     try {
-      await action(await drawTimetable(city, days, lang));
+      await action(await drawTimetable(city, days, lang, ramadan));
     } catch (error) {
       // Closing the phone's share menu is not a failure
       if ((error as Error).name !== 'AbortError') toast.error(tr.failed);
@@ -122,16 +124,16 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
 
   const share = () => {
     const url = `${SITE_URL}${pagePath(ramadanPage(city.timeZone ? 'cairo' : city.slug), lang)}`;
-    const message = `${tr.shareText(cityName)}\n${url}`;
+    const message = `${tr.shareText(cityName, ramadan)}\n${url}`;
     // Computers without a share menu go straight to WhatsApp with the link
     if (!navigator.share) {
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
       return;
     }
     run(async blob => {
-      const file = new File([blob], `sukun-ramadan-1448-${city.slug}.png`, { type: 'image/png' });
+      const file = new File([blob], `sukun-ramadan-${ramadan.hijriYear}-${city.slug}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: message });
-      else await navigator.share({ title: tr.title, text: tr.shareText(cityName), url });
+      else await navigator.share({ title: tr.title, text: tr.shareText(cityName, ramadan), url });
     });
   };
 
@@ -142,7 +144,7 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
       <main className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-20 xl:px-6 pt-28 pb-20">
         <header className="text-center">
           <h1 className="font-bold text-gradient-gold text-4xl md:text-6xl leading-[1.5] md:leading-[1.4]">
-            {tr.title} <span className="block text-2xl md:text-4xl leading-[1.6]">{tr.years} · {cityName}</span>
+            {tr.title} <span className="block text-2xl md:text-4xl leading-[1.6]">{tr.years(ramadan)} · {cityName}</span>
           </h1>
           <p className="mt-3 text-lg text-foreground/75">{tr.intro(cityName)}</p>
           <p className="mt-3 min-h-8 text-lg font-semibold text-primary">{status}</p>
@@ -225,7 +227,7 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
 
         <div className="mt-8 overflow-x-auto rounded-2xl border border-primary/25 bg-card/60">
           <table className="w-full text-center">
-            <caption className="sr-only">{`${tr.title} ${tr.years} – ${cityName}`}</caption>
+            <caption className="sr-only">{`${tr.title} ${tr.years(ramadan)} – ${cityName}`}</caption>
             <thead>
               <tr className="bg-primary text-primary-foreground text-[11px] sm:text-base">
                 <th scope="col" className="px-1.5 sm:px-4 py-3 text-start">{tr.ramadan}</th>

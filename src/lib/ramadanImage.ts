@@ -1,3 +1,4 @@
+import type { Ramadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 import { COLUMNS, type City, type RamadanDay } from '@/lib/ramadan';
 import { ramadanText } from '@/lib/ramadanText';
@@ -15,7 +16,7 @@ const loadLogo = () =>
   });
 
 /** Draws the full month as a 1080×1920 PNG, the size of a phone story */
-export const drawTimetable = async (city: City, days: RamadanDay[], lang: Lang): Promise<Blob> => {
+export const drawTimetable = async (city: City, days: RamadanDay[], lang: Lang, ramadan: Ramadan): Promise<Blob> => {
   const tr = ramadanText[lang];
   const rtl = lang === 'ar';
   const face = rtl ? 'Amiri, serif' : 'Inter, sans-serif';
@@ -74,8 +75,8 @@ export const drawTimetable = async (city: City, days: RamadanDay[], lang: Lang):
   const gold = c.createLinearGradient(0, 160, 0, 260);
   gold.addColorStop(0, '#FFE98A');
   gold.addColorStop(1, '#C9A227');
-  text(`${tr.title} ${tr.years}`, W / 2, 205, `700 ${rtl ? 66 : 56}px ${face}`, gold);
-  text(`${city.name[lang]}  •  ${tr.imageMonths}`, W / 2, 282, `700 ${rtl ? 40 : 34}px ${face}`, '#EEF1EA');
+  text(`${tr.title} ${tr.years(ramadan)}`, W / 2, 205, `700 ${rtl ? 66 : 56}px ${face}`, gold);
+  text(`${city.name[lang]}  •  ${tr.imageMonths(ramadan)}`, W / 2, 282, `700 ${rtl ? 40 : 34}px ${face}`, '#EEF1EA');
 
   // Table
   const left = 48;

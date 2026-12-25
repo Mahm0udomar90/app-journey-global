@@ -1,3 +1,4 @@
+import { DAY, type Ramadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 import type { Column } from '@/lib/ramadan';
 
@@ -6,10 +7,21 @@ const columns: Record<Lang, Record<Column, string>> = {
   en: { imsak: 'Imsak', fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
 };
 
+export const gregorianYear = ({ first }: Ramadan) => new Date(first).getUTCFullYear();
+
+/** The months the timetable covers, such as "February – March 2027" or "December 2030 – January 2031" */
+const months = ({ first, days }: Ramadan, locale: string) => {
+  const last = first + (days - 1) * DAY;
+  const name = (day: number) => new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(day);
+  const year = (day: number) => new Date(day).getUTCFullYear();
+  if (name(first) === name(last)) return `${name(first)} ${year(first)}`;
+  return `${name(first)}${year(first) === year(last) ? '' : ` ${year(first)}`} – ${name(last)} ${year(last)}`;
+};
+
 export const ramadanText = {
   ar: {
     title: 'إمساكية رمضان',
-    years: '2027 م – 1448 هـ',
+    years: (r: Ramadan) => `${gregorianYear(r)} م – ${r.hijriYear} هـ`,
     intro: (city: string) => `مواعيد السحور والإفطار ومواقيت الصلاة طوال شهر رمضان في ${city}.`,
     country: 'الدولة',
     governorate: 'المحافظة',
@@ -28,8 +40,8 @@ export const ramadanText = {
     preparing: 'جارٍ التجهيز…',
     failed: 'تعذّر تجهيز الصورة، حاول مرة أخرى',
     downloaded: 'تم تحميل الإمساكية',
-    shareText: (city: string) => `إمساكية رمضان 2027 – 1448 هـ في ${city}، من تطبيق سُكُون 🌙`,
-    before: (n: number) => (n === 1 ? 'رمضان غدًا إن شاء الله' : n === 2 ? 'باقٍ يومان على رمضان' : `باقٍ ${n} ${n <= 10 ? 'أيام' : 'يومًا'} على رمضان`),
+    shareText: (city: string, r: Ramadan) => `إمساكية رمضان ${gregorianYear(r)} – ${r.hijriYear} هـ في ${city}، من تطبيق سُكُون 🌙`,
+    before: (n: number) => (n === 1 ? 'رمضان غدًا إن شاء الله' : n === 2 ? 'باقٍ يومان على رمضان' : `باقٍ ${n} ${n % 100 < 3 ? 'يوم' : n % 100 <= 10 ? 'أيام' : 'يومًا'} على رمضان`),
     today: (n: number) => `اليوم ${n} رمضان`,
     suhoor: 'أذان الفجر',
     iftar: 'الإفطار',
@@ -40,14 +52,14 @@ export const ramadanText = {
     appTitle: 'رمضان أسهل مع تطبيق سُكُون',
     appText: 'أذان وتنبيهات حسب موقعك بالضبط، وخطة ختمة القرآن، وأذكار، ورحلة رمضان اليومية.',
     appButton: 'حمّل من Google Play',
-    imageMonths: 'فبراير – مارس 2027',
+    imageMonths: (r: Ramadan) => months(r, 'ar-EG-u-ca-gregory-nu-latn'),
     imageNote: 'بداية الشهر ونهايته حسب رؤية الهلال • الإمساك قبل الفجر بـ10 دقائق للاحتياط',
     imageMethod: 'محسوبة بطريقة الهيئة المصرية العامة للمساحة',
     imageApp: 'تطبيق سُكُون',
   },
   en: {
     title: 'Ramadan Timetable',
-    years: '2027 – 1448 AH',
+    years: (r: Ramadan) => `${gregorianYear(r)} – ${r.hijriYear} AH`,
     intro: (city: string) => `Suhoor, iftar and prayer times for the whole month of Ramadan in ${city}.`,
     country: 'Country',
     governorate: 'Governorate',
@@ -66,7 +78,7 @@ export const ramadanText = {
     preparing: 'Preparing…',
     failed: 'The image could not be prepared. Please try again.',
     downloaded: 'Timetable downloaded',
-    shareText: (city: string) => `Ramadan 2027 (1448 AH) timetable for ${city}, from the Sukun app 🌙`,
+    shareText: (city: string, r: Ramadan) => `Ramadan ${gregorianYear(r)} (${r.hijriYear} AH) timetable for ${city}, from the Sukun app 🌙`,
     before: (n: number) => (n === 1 ? 'Ramadan starts tomorrow, in shaa Allah' : `${n} days until Ramadan`),
     today: (n: number) => `Today is Ramadan ${n}`,
     suhoor: 'Fajr',
@@ -78,7 +90,7 @@ export const ramadanText = {
     appTitle: 'An easier Ramadan with Sukun',
     appText: 'Athan and reminders for your exact location, a Quran Khatma plan, Azkar and a daily Ramadan journey.',
     appButton: 'Get it on Google Play',
-    imageMonths: 'February – March 2027',
+    imageMonths: (r: Ramadan) => months(r, 'en-GB'),
     imageNote: 'Start and end depend on the moon sighting • Imsak is 10 minutes before Fajr as a precaution',
     imageMethod: 'Calculated with the Egyptian General Authority of Survey method',
     imageApp: 'Sukun App',

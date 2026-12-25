@@ -4,11 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Writes the pages again every week, so the Ramadan year in their titles stays current for search engines
+  schedule:
+    - cron: '17 3 * * 1'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -21,6 +25,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # GitHub switches off schedules in quiet repositories after 60 days; this keeps ours on
+      - if: github.event_name != 'push'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

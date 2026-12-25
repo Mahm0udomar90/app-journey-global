@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Crescent, Lantern, Skyline } from '@/components/SeasonArt';
 import type { Lang } from '@/lib/i18n';
-import { HIJRI_YEAR } from '@/lib/ramadan';
 import { daysUntil, seasonText, timeLeft, type Season } from '@/lib/season';
 import { pagePath } from '@/lib/seo';
 
@@ -62,7 +61,6 @@ const CONFETTI = ['#FFD66B', '#FF8A5C', '#7FE0C3', '#FFFFFF', '#FF9FB2'];
 const SeasonSection = ({ lang, season }: { lang: Lang; season: Season }) => {
   const tr = seasonText[lang];
   const isEid = season.kind === 'eid';
-  const timetable = !isEid && season.hijriYear === HIJRI_YEAR;
 
   return (
     <section id="season" className="relative py-16" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -113,7 +111,7 @@ const SeasonSection = ({ lang, season }: { lang: Lang; season: Season }) => {
                 <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-[#E3F3EC]">{tr.eidText}</p>
               </>
             )}
-            {timetable && (
+            {!isEid && (
               <Link
                 to={pagePath('ramadan', lang)}
                 className="mt-6 inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-r from-[#C9A227] via-[#FFE98A] to-[#C9A227] px-8 py-3 text-lg font-bold text-[#1A1405] transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
