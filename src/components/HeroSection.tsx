@@ -88,7 +88,7 @@ const HeroSection = ({ lang, season }: HeroSectionProps) => {
                       e.preventDefault();
                       document.getElementById('season')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="-mt-2.5 mb-3 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-1 text-base font-bold leading-normal text-primary transition-colors hover:bg-primary/20"
+                    className="-mt-2.5 mb-7 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-1 text-base font-bold leading-normal text-primary transition-colors hover:bg-primary/20"
                   >
                     <Moon className="h-4 w-4 fill-current" aria-hidden="true" />
                     {season.kind === 'countdown'
