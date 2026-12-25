@@ -9,17 +9,18 @@ export type PageKey = 'home' | 'contact';
 export const pagePath = (page: PageKey, lang: Lang) =>
   `${lang === 'en' ? '/en' : ''}${page === 'contact' ? '/contact' : ''}/`;
 
+// When the iPhone version is live: update the descriptions here, operatingSystem below, and the "coming soon" buttons
 const meta: Record<PageKey, Record<Lang, { title: string; description: string }>> = {
   home: {
     ar: {
-      title: 'سكون: مواقيت الصلاة والقبلة والأذان والقرآن | تطبيق أندرويد',
+      title: 'سكون: مواقيت الصلاة والقبلة والأذان والقرآن | تطبيق إسلامي شامل',
       description:
-        'حمّل تطبيق سُكُون مجانًا: مواقيت صلاة دقيقة، اتجاه القبلة، الأذان، القرآن الكريم، الأذكار، وختمة القرآن في تطبيق واحد لهواتف أندرويد.',
+        'تطبيق سُكُون المجاني: مواقيت صلاة دقيقة، القبلة، الأذان، القرآن والأذكار في مكان واحد. متاح الآن على Google Play للأندرويد، وقريبًا على App Store للآيفون.',
     },
     en: {
-      title: 'Sukun: Prayer Times, Qibla, Athan & Quran App for Android',
+      title: 'Sukun: Prayer Times, Qibla, Athan & Quran App',
       description:
-        'Download Sukun for free: accurate prayer times, Qibla direction, Athan, the Holy Quran, Azkar and Khatma tracking in one calm app for Android.',
+        'Free Islamic app with accurate prayer times, Qibla, Athan, Quran and Azkar. Available now on Google Play for Android, coming soon to the App Store for iPhone.',
     },
   },
   contact: {
