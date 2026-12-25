@@ -4,6 +4,7 @@ import { Download, LocateFixed, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import { COUNTRIES, countryName, visitorPlace } from '@/lib/countries';
 import type { Lang } from '@/lib/i18n';
 import { CITIES, COLUMNS, placeAt, ramadanDayNow, ramadanPage, timetable, type City } from '@/lib/ramadan';
 import { drawTimetable } from '@/lib/ramadanImage';
@@ -14,6 +15,9 @@ interface RamadanProps {
   lang: Lang;
   city: City;
 }
+
+const selectClass =
+  'h-12 w-full sm:w-56 rounded-xl border border-primary/40 bg-card px-4 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 
@@ -28,6 +32,10 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
   const [today, setToday] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const cityName = city.name[lang];
+  const countryCode = city.country ?? 'EG';
+  const known = COUNTRIES.find(c => c.code === countryCode) ?? (countryCode === 'EG' ? { cities: CITIES } : undefined);
+  const cities = known?.cities ?? [];
+  const listed = !city.exact && cities.some(({ slug }) => slug === city.slug);
 
   // Set in the browser only, because the page itself is written once at build time
   useEffect(() => setToday(ramadanDayNow(city)), [city]);
@@ -52,9 +60,11 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
     );
   };
 
-  // Visitors who already allowed location get their own times at once on the main page
+  // The main page opens on the visitor's own country, and on their exact place if they already allowed location
   useEffect(() => {
     if (pageCity.slug !== 'cairo') return;
+    const place = visitorPlace();
+    if (place) setHere(place);
     navigator.permissions
       ?.query({ name: 'geolocation' })
       .then(({ state }) => {
@@ -64,9 +74,16 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page opens
   }, []);
 
+  const show = (place: City) => {
+    // Egypt's governorates have their own addresses; other cities show on the main page
+    setHere(place.country ? place : null);
+    const page = ramadanPage(place.country ? 'cairo' : place.slug);
+    if (!place.country || pageCity.slug !== 'cairo') navigate(pagePath(page, lang), { state: { keepScroll: true } });
+  };
+  const chooseCountry = (code: string) => show(COUNTRIES.find(c => c.code === code)?.cities[0] ?? CITIES[0]);
   const chooseCity = (slug: string) => {
-    setHere(null);
-    navigate(pagePath(ramadanPage(slug), lang), { state: { keepScroll: true } });
+    const place = cities.find(c => c.slug === slug);
+    if (place) show(place);
   };
 
   const inRamadan = today !== null && today >= 1 && today <= 30;
@@ -152,27 +169,39 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
             type="button"
             onClick={() => locate()}
             disabled={locating}
-            aria-pressed={here !== null}
+            aria-pressed={city.exact === true}
             className={`flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border px-6 font-bold transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground ${
-              here ? 'border-primary bg-primary/20 text-primary' : 'border-secondary bg-secondary/15 text-foreground hover:bg-secondary/30'
+              city.exact ? 'border-primary bg-primary/20 text-primary' : 'border-secondary bg-secondary/15 text-foreground hover:bg-secondary/30'
             }`}
           >
             <LocateFixed className="h-5 w-5" aria-hidden="true" />
             {locating ? tr.locating : tr.locate}
           </button>
           <label className="w-full sm:w-auto">
-            <span className="mb-1.5 block text-sm text-foreground/75">{tr.choose}</span>
-            <select
-              value={here ? '' : pageCity.slug}
-              onChange={e => chooseCity(e.target.value)}
-              className="h-12 w-full sm:w-56 rounded-xl border border-primary/40 bg-card px-4 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {here && <option value="" disabled>{here.name[lang]}</option>}
-              {CITIES.map(({ slug, name }) => (
-                <option key={slug} value={slug}>{name[lang]}</option>
-              ))}
+            <span className="mb-1.5 block text-sm text-foreground/75">{tr.country}</span>
+            <select value={countryCode} onChange={e => chooseCountry(e.target.value)} className={selectClass}>
+              {!known && <option value={countryCode} disabled>{countryCode === 'other' ? city.name[lang] : countryName(countryCode, lang)}</option>}
+              <optgroup label={tr.arabCountries}>
+                <option value="EG">{countryName('EG', lang)}</option>
+                {COUNTRIES.filter(c => c.arab).map(({ code, name }) => <option key={code} value={code}>{name[lang]}</option>)}
+              </optgroup>
+              <optgroup label={tr.otherCountries}>
+                {COUNTRIES.filter(c => !c.arab).map(({ code, name }) => <option key={code} value={code}>{name[lang]}</option>)}
+              </optgroup>
             </select>
           </label>
+          {known && (
+            <label className="w-full sm:w-auto">
+              <span className="mb-1.5 block text-sm text-foreground/75">{countryCode === 'EG' ? tr.governorate : tr.cityLabel}</span>
+              <select value={listed ? city.slug : ''} onChange={e => chooseCity(e.target.value)} className={selectClass}>
+                {!listed && <option value="" disabled>{city.name[lang]}</option>}
+                {cities.map(({ slug, name, shortName }) => (
+                  <option key={slug} value={slug}>{(shortName ?? name)[lang]}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <span className="hidden basis-full sm:block" />
           <button
             type="button"
             onClick={share}
@@ -192,7 +221,7 @@ const Ramadan = ({ lang, city: pageCity }: RamadanProps) => {
             {tr.download}
           </button>
         </div>
-        <p className="mt-3 text-center text-sm text-foreground/70">{here ? tr.byLocation : tr.byCity}</p>
+        <p className="mt-3 text-center text-sm text-foreground/70">{city.exact ? tr.byLocation : tr.byCity(cityName)}</p>
 
         <div className="mt-8 overflow-x-auto rounded-2xl border border-primary/25 bg-card/60">
           <table className="w-full text-center">

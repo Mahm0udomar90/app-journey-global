@@ -1,4 +1,5 @@
-import { CalculationMethod, Coordinates, HighLatitudeRule, PrayerTimes, type CalculationParameters } from 'adhan';
+import { CalculationMethod, Coordinates, HighLatitudeRule, Madhab, PrayerTimes, type CalculationParameters } from 'adhan';
+import { countryName, deviceCountry, deviceTimeZone } from '@/lib/countries';
 import type { Lang } from '@/lib/i18n';
 
 // ── To update for next year, change these three values ──
@@ -16,8 +17,13 @@ export interface City {
   name: Record<Lang, string>;
   lat: number;
   lng: number;
-  /** Set only for a visitor's own location outside Egypt */
+  /** The city alone, for lists under its country's name */
+  shortName?: Record<Lang, string>;
+  /** Both are set only outside Egypt */
   timeZone?: string;
+  country?: string;
+  /** The visitor's own position, not a city's */
+  exact?: boolean;
 }
 
 const city = (slug: string, ar: string, en: string, lat: number, lng: number): City => ({ slug, name: { ar, en }, lat, lng });
@@ -83,54 +89,78 @@ const utcOffset = (time: Date, timeZone?: string) => {
   return local - Math.floor(time.getTime() / 1000) * 1000;
 };
 
-// The usual calculation method around each time zone; Muslim World League elsewhere
-const methodFor = ({ lat, lng, timeZone }: City): CalculationParameters => {
-  if (!timeZone) return CalculationMethod.Egyptian();
-  const pick = () => {
-    switch (timeZone) {
-      case 'Asia/Riyadh':
-      case 'Asia/Aden':
-      case 'Asia/Bahrain': {
-        const method = CalculationMethod.UmmAlQura();
-        method.adjustments.isha = 30; // Isha is two hours after Maghrib in Ramadan
-        return method;
-      }
-      case 'Asia/Dubai':
-      case 'Asia/Muscat':
-        return CalculationMethod.Dubai();
-      case 'Asia/Kuwait':
-        return CalculationMethod.Kuwait();
-      case 'Asia/Qatar':
-        return CalculationMethod.Qatar();
-      case 'Europe/Istanbul':
-        return CalculationMethod.Turkey();
-      case 'Asia/Karachi':
-      case 'Asia/Kolkata':
-      case 'Asia/Calcutta':
-      case 'Asia/Dhaka':
-        return CalculationMethod.Karachi();
-      case 'Asia/Singapore':
-      case 'Asia/Kuala_Lumpur':
-        return CalculationMethod.Singapore();
-      default:
-        return timeZone.startsWith('America/') ? CalculationMethod.NorthAmerica() : CalculationMethod.MuslimWorldLeague();
+const custom = (fajr: number, isha: number, adjustments: Partial<Record<'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', number>>) => {
+  const method = CalculationMethod.Other();
+  method.fajrAngle = fajr;
+  method.ishaAngle = isha;
+  Object.assign(method.adjustments, adjustments);
+  return method;
+};
+
+const inList = (list: string, country: string) => list.split(' ').includes(country);
+
+// The same method for each country as in the app (LocationMethodDetector.kt)
+const methodOf = (country: string): CalculationParameters => {
+  switch (country) {
+    case 'SA':
+    case 'YE':
+    case 'IQ': {
+      const method = CalculationMethod.UmmAlQura();
+      method.adjustments.isha = 30; // Isha is two hours after Maghrib in Ramadan
+      return method;
     }
-  };
-  const method = pick();
+    case 'AE':
+      return CalculationMethod.Dubai();
+    case 'KW':
+    case 'BH':
+    case 'OM':
+      return CalculationMethod.Kuwait();
+    case 'QA':
+      return CalculationMethod.Qatar();
+    case 'MA':
+      return custom(19, 17, { dhuhr: 5, maghrib: 4 });
+    case 'ID':
+      return custom(20, 18, { fajr: 2, sunrise: -2, dhuhr: 2, asr: 2, maghrib: 2, isha: 2 });
+  }
+  if (inList('EG LY TN SD SS MR SO DJ ER ET SY LB JO PS NG GH SN ML BF NE TD CM GN SL LR GM GW CI TG BJ MZ TZ KE UG RW BI MG KM', country)) {
+    return CalculationMethod.Egyptian();
+  }
+  if (inList('TR AZ TM', country)) return CalculationMethod.Turkey();
+  if (inList('IR PK AF IN BD LK NP MV BT MM', country)) return CalculationMethod.Karachi();
+  if (inList('MY SG BN', country)) return CalculationMethod.Singapore();
+  if (inList('GB IE BA AL MK ME XK', country)) return CalculationMethod.MoonsightingCommittee();
+  if (inList('US CA MX', country)) return CalculationMethod.NorthAmerica();
+  return CalculationMethod.MuslimWorldLeague();
+};
+
+const methodFor = ({ lat, lng, country = 'EG' }: City): CalculationParameters => {
+  const method = methodOf(country);
+  if (country === 'EG') return method;
+  if (inList('PK IN BD AF', country)) method.madhab = Madhab.Hanafi;
   method.highLatitudeRule = HighLatitudeRule.recommended(new Coordinates(lat, lng));
   return method;
 };
 
 /** A place at the visitor's exact position. The position stays in their browser. */
 export const placeAt = (lat: number, lng: number): City => {
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timeZone = deviceTimeZone();
   const inEgypt = timeZone === 'Africa/Cairo' && lat > 21.9 && lat < 31.8 && lng > 24.6 && lng < 37;
   if (!inEgypt) {
-    return { slug: 'my-location', name: { ar: 'موقعك الحالي', en: 'your location' }, lat, lng, timeZone };
+    const country = deviceCountry();
+    const where = (l: Lang) => (country && country !== 'EG' ? ` (${countryName(country, l)})` : '');
+    return {
+      slug: 'my-location',
+      name: { ar: `موقعك الحالي${where('ar')}`, en: `your location${where('en')}` },
+      lat,
+      lng,
+      timeZone,
+      country: country === 'EG' ? undefined : country ?? 'other',
+      exact: true,
+    };
   }
   const distance = (c: City) => (c.lat - lat) ** 2 + ((c.lng - lng) * Math.cos((lat * Math.PI) / 180)) ** 2;
   const near = CITIES.reduce((best, c) => (distance(c) < distance(best) ? c : best));
-  return { slug: near.slug, name: { ar: `${near.name.ar} (حسب موقعك)`, en: `${near.name.en} (your location)` }, lat, lng };
+  return { slug: near.slug, name: { ar: `${near.name.ar} (حسب موقعك)`, en: `${near.name.en} (your location)` }, lat, lng, exact: true };
 };
 
 const clock = (time: Date, timeZone?: string) => {
