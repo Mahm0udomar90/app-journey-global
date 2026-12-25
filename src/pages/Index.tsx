@@ -14,7 +14,7 @@ interface IndexProps {
 
 const Index = ({ lang, onToggleLang }: IndexProps) => {
   return (
-    <div className="min-h-screen bg-background grain relative">
+    <div className="min-h-screen bg-background grain relative lg:max-[1535px]:[&_section_.container]:px-20">
       {/* Ambient background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/[0.03] blur-[150px]" />

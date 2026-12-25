@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useState } from 'react';
 import type { Lang } from '@/lib/i18n';
+import FloatingShare from "@/components/FloatingShare";
+import ScrollToHash from "@/components/ScrollToHash";
 import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -21,11 +23,13 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <ScrollToHash />
           <Routes>
             <Route path="/" element={<Index lang={lang} onToggleLang={toggleLang} />} />
             <Route path="/contact" element={<Contact lang={lang} onToggleLang={toggleLang} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <FloatingShare lang={lang} />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
