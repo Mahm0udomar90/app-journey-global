@@ -20,7 +20,7 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route path="/" element={<Index lang={lang} onToggleLang={toggleLang} />} />
             <Route path="/contact" element={<Contact lang={lang} onToggleLang={toggleLang} />} />

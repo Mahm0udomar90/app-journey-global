@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import { Lang, t } from '@/lib/i18n';
 
 import screenshot1 from '@/assets/screenshots/screenshot-1.jpg';
+import screenshot2 from '@/assets/screenshots/screenshot-2.jpg';
 import screenshot3 from '@/assets/screenshots/screenshot-3.jpg';
-import screenshot7 from '@/assets/screenshots/screenshot-7.jpg';
 
 interface HeroSectionProps {
   lang: Lang;
@@ -136,8 +136,8 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.4)] border border-border/20">
                     <img
-                      src={screenshot3}
-                      alt="Qibla Compass"
+                      src={screenshot2}
+                      alt="Ramadan Journey"
                       className="w-36 md:w-44 h-auto object-cover"
                       loading="eager"
                     />
@@ -181,8 +181,8 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.4)] border border-border/20">
                     <img
-                      src={screenshot7}
-                      alt="Moon Phases"
+                      src={screenshot3}
+                      alt="Quran Reciters"
                       className="w-36 md:w-44 h-auto object-cover"
                       loading="eager"
                     />

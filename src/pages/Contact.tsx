@@ -8,6 +8,8 @@ import { toast } from 'sonner';
 import { Lang, t } from '@/lib/i18n';
 import Navbar from '@/components/Navbar';
 
+const CONTACT_EMAIL = 'sukun.qibla.athan@gmail.com';
+
 interface ContactProps {
   lang: Lang;
   onToggleLang: () => void;
@@ -24,30 +26,22 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
     message: '',
     deleteData: false,
   });
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // GitHub Pages has no server, so the form opens the visitor's own mail app with the message filled in
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+    const subject = `Sukun: ${formData.subject}${formData.deleteData ? ' [طلب حذف بيانات]' : ''}`;
+    const body = [
+      `${ct.name}: ${formData.name}`,
+      `${ct.email}: ${formData.email}`,
+      ...(formData.deleteData ? [ct.deleteData] : []),
+      '',
+      formData.message,
+    ].join('\r\n');
 
-      if (response.ok) {
-        toast.success(ct.success);
-        setFormData({ name: '', email: '', subject: '', message: '', deleteData: false });
-      } else {
-        toast.error(ct.error);
-      }
-    } catch (error) {
-      toast.error(ct.connectionError);
-    } finally {
-      setLoading(false);
-    }
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    toast.info(ct.mailOpened);
   };
 
   return (
@@ -144,8 +138,8 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
               </Label>
             </div>
 
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? ct.sending : ct.send}
+            <Button type="submit" className="w-full">
+              {ct.send}
             </Button>
           </form>
 
