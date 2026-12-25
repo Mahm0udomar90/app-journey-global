@@ -18,6 +18,8 @@ const PLAY_RATING = '4.8';
 const reviews: Record<Lang, { name: string; date: string; text: string }[]> = {
   ar: [
     { name: 'Ahmed O.', date: '2026-06-18', text: 'بعد التحديثات الاخيرة صار التطبيق موسوعة اسلامية متكاملة.. أفضل تطبيق في هذه الفئة.. لا يكتفي بالاذان والبوصلة انما يرسم خريطة لأقرب مسجد …' },
+    { name: 'Adel F.', date: '2026-09-30', text: 'ما شاء الله. تطبيق جيد جدا. ويعتبر رفيق كل مسلم فى كل شيء يحتاجه. جعله الله في ميزان حسناتكم.' },
+    { name: 'lion memo', date: '2026-04-27', text: 'شامل كل حاجة ، المزيد من التوفيق يا بشمهندسين يا رب ، شكرا لتعبكم و مجهودكم الكبير و ربنا يجعله في ميزان حسناتكم يارب العالمين ❤️' },
     { name: 'Alaa B.', date: '2026-05-30', text: 'ماشاء الله من أجمل واسهل برامج الآذان والقرآن والذكر' },
     { name: 'النجم النابض', date: '2026-07-23', text: 'التطبيق الصراحه فوق الممتاز و يستاهل اكتر من مليون نجمه تحفه بمعنى كلمه و مفهوش ولا غلطه انصح الجميع بتحميله ❤️ …' },
     { name: 'كريم ا.', date: '2026-05-05', text: 'جميل جدا ورائع جزاكم الله خيرا ونفع بكم' },
@@ -25,6 +27,7 @@ const reviews: Record<Lang, { name: string; date: string; text: string }[]> = {
     { name: 'صلاح ح.', date: '2026-05-16', text: 'بسم الله ماشاء الله رائع' },
     { name: 'هبه ر.', date: '2026-07-08', text: 'تجربه رائعه' },
     { name: 'خالد ا.', date: '2026-05-13', text: 'افضل تطبيق' },
+    { name: 'ibrahim k.', date: '2026-12-24', text: 'تطبيق جيد جدا' },
     { name: 'Elhassan A.', date: '2026-11-30', text: 'perfect' },
   ],
   en: [
@@ -37,6 +40,7 @@ const reviews: Record<Lang, { name: string; date: string; text: string }[]> = {
     { name: 'Khaled A.', date: '2026-05-04', text: 'Best prayer program' },
     { name: 'كريم ا.', date: '2026-05-05', text: 'Very beautiful and wonderful, may God reward you and benefit others through you.' },
     { name: 'هبه ر.', date: '2026-07-08', text: 'A wonderful experience' },
+    { name: 'ibrahim k.', date: '2026-12-24', text: 'Very good application' },
   ],
 };
 

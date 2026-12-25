@@ -258,7 +258,7 @@
 .reviews-track {
   display: flex;
   width: max-content;
-  animation: reviews-scroll 60s linear infinite;
+  animation: reviews-scroll 85s linear infinite;
 }
 
 .reviews-viewport:hover .reviews-track,
