@@ -262,7 +262,8 @@
 }
 
 .reviews-viewport:hover .reviews-track,
-.reviews-viewport:active .reviews-track {
+.reviews-viewport:active .reviews-track,
+.reviews-viewport:has(:focus-visible) .reviews-track {
   animation-play-state: paused;
 }
 
