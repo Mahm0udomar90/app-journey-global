@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Lang, t } from '@/lib/i18n';
 import Navbar from '@/components/Navbar';
 
-const CONTACT_EMAIL = 'sukun.qibla.athan@gmail.com';
+const CONTACT_EMAIL = 'salam@sukunpray.com';
 
 interface ContactProps {
   lang: Lang;
@@ -145,8 +145,8 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
 
           <div className="mt-8 text-center text-sm text-muted-foreground">
             <p>{ct.directContact}</p>
-            <a href="mailto:sukun.qibla.athan@gmail.com" className="text-primary hover:underline">
-              sukun.qibla.athan@gmail.com
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline" dir="ltr">
+              {CONTACT_EMAIL}
             </a>
           </div>
 
@@ -154,7 +154,6 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
           <div className="mt-12 pt-8 border-t border-border/30 text-center text-sm text-muted-foreground">
             <p className="font-medium text-foreground">© 2026 Sukun - Prayer Times & Qibla</p>
             <p className="mt-1">Mahmoud Omar</p>
-            <p className="mt-1">sukun.qibla.athan@gmail.com</p>
           </div>
         </div>
       </div>
