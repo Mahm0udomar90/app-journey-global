@@ -8,6 +8,26 @@ import { pagePath } from '@/lib/seo';
 
 const goldText = 'bg-gradient-to-b from-[#FFF3B8] via-[#FFE08A] to-[#D9A93A] bg-clip-text text-transparent';
 
+const Tile = ({ value, label, large = false }: { value: string; label: string; large?: boolean }) => (
+  <div>
+    <div
+      className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#E6C25A]/60 bg-[linear-gradient(#1D2A55,#141D40_50%,#0D1430_50%,#141D40)] ${
+        large ? 'h-32 sm:h-40' : 'h-20 sm:h-28'
+      }`}
+    >
+      <span
+        key={value}
+        className={`salawat-digit font-sans font-black tabular-nums leading-none ${large ? 'text-7xl sm:text-8xl' : 'text-4xl sm:text-6xl'} ${goldText}`}
+      >
+        {value}
+      </span>
+      <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-black/60" />
+    </div>
+    <span className={`mt-2 block text-[#DCE1F5] ${large ? 'text-2xl font-bold' : 'text-base sm:text-lg'}`}>{label}</span>
+  </div>
+);
+
+/** Whole days until one day is left, then hours, minutes and seconds */
 const Countdown = ({ start, lang }: { start: number; lang: Lang }) => {
   const tr = seasonText[lang];
   const [now, setNow] = useState(() => new Date());
@@ -15,22 +35,23 @@ const Countdown = ({ start, lang }: { start: number; lang: Lang }) => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+  const days = daysUntil(start, now);
   const left = timeLeft(start, now);
   return (
     <>
-      <p className="sr-only">{tr.pill.countdown(daysUntil(start, now))}</p>
-      <div aria-hidden="true" className="mx-auto mt-6 grid max-w-xl grid-cols-4 gap-2 sm:gap-4">
-        {(['days', 'hours', 'minutes', 'seconds'] as const).map(unit => (
-          <div key={unit}>
-            <div className="relative flex h-20 items-center justify-center overflow-hidden rounded-2xl border border-[#E6C25A]/60 bg-[linear-gradient(#1D2A55,#141D40_50%,#0D1430_50%,#141D40)] sm:h-28">
-              <span key={left[unit]} className={`salawat-digit font-sans text-4xl font-black tabular-nums leading-none sm:text-6xl ${goldText}`}>
-                {String(left[unit]).padStart(2, '0')}
-              </span>
-              <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-black/60" />
-            </div>
-            <span className="mt-2 block text-base text-[#DCE1F5] sm:text-lg">{tr.units[unit]}</span>
+      <p className="sr-only">{tr.pill.countdown(days)}</p>
+      <div aria-hidden="true" className="mt-6">
+        {days > 1 ? (
+          <div className="mx-auto w-48 sm:w-60">
+            <Tile large value={String(days)} label={tr.days(days)} />
           </div>
-        ))}
+        ) : (
+          <div className="mx-auto grid max-w-md grid-cols-3 gap-2 sm:gap-4">
+            {(['hours', 'minutes', 'seconds'] as const).map(unit => (
+              <Tile key={unit} value={String(left[unit]).padStart(2, '0')} label={tr.units[unit]} />
+            ))}
+          </div>
+        )}
       </div>
     </>
   );

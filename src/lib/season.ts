@@ -60,8 +60,10 @@ export const useSeason = () => {
   useEffect(() => {
     let shown = '';
     const update = () => {
-      const next = seasonOn(new Date());
-      const key = JSON.stringify(next);
+      const now = new Date();
+      const next = seasonOn(now);
+      // The date is part of it, so the days left are written again after midnight
+      const key = JSON.stringify([next, now.toDateString()]);
       if (key !== shown) setSeason(next);
       shown = key;
     };
@@ -87,14 +89,13 @@ export const useSeason = () => {
   return season;
 };
 
-/** Time left until the first day of Ramadan starts on the visitor's clock */
+/** Time left on the last day before Ramadan, until it starts on the visitor's clock */
 export const timeLeft = (start: number, now: Date) => {
   const first = new Date(start);
   const target = new Date(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
   const seconds = Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 1000));
   return {
-    days: Math.floor(seconds / 86_400),
-    hours: Math.floor(seconds / 3600) % 24,
+    hours: Math.floor(seconds / 3600),
     minutes: Math.floor(seconds / 60) % 60,
     seconds: seconds % 60,
   };
@@ -112,7 +113,8 @@ export const seasonText = {
   ar: {
     countdown: 'العد التنازلي لشهر رمضان',
     dua: 'اللهم بلّغنا رمضان',
-    units: { days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية' },
+    days: (n: number) => (n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا'),
+    units: { hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية' },
     date: (start: number, year: number) => `أول رمضان ${year} هـ: ${dateText(start, 'ar')} فلكيًا، والموعد النهائي حسب رؤية الهلال.`,
     timetable: 'إمساكية رمضان',
     ramadan: 'رمضان كريم',
@@ -131,7 +133,8 @@ export const seasonText = {
   en: {
     countdown: 'Countdown to Ramadan',
     dua: 'O Allah, let us reach Ramadan',
-    units: { days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' },
+    days: () => 'days',
+    units: { hours: 'hours', minutes: 'minutes', seconds: 'seconds' },
     date: (start: number, year: number) => `1 Ramadan ${year} AH: ${dateText(start, 'en')} by calculation. The moon sighting decides the final date.`,
     timetable: 'Ramadan timetable',
     ramadan: 'Ramadan Kareem',
