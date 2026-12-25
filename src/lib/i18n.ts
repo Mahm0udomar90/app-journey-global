@@ -14,7 +14,7 @@ export const translations = {
     hero: {
       title: 'سُكُونْ',
       subtitle: 'القبلة والأذان',
-      description: 'تجربة روحانية هادئة — مواقيت الصلاة، اتجاه القبلة، ختمة القرآن، تصحيح التلاوة بالذكاء الاصطناعي، وأكثر من 20 مميزة إسلامية في مكان واحد.',
+      description: 'تجربة روحانية هادئة — مواقيت الصلاة، اتجاه القبلة، ختمة القرآن، وأكثر من 20 مميزة إسلامية في مكان واحد.',
       downloadNow: 'حمّل الآن',
       comingSoon: 'قريباً',
       joinUsers: 'انضم إلى آلاف المستخدمين',
@@ -80,11 +80,6 @@ export const translations = {
               key: 'tafsir',
               title: 'تفسير القرآن',
               desc: 'أربعة تفاسير موثوقة (الميسر، الجلالين، ابن كثير، الوسيط) لكل آية.',
-            },
-            {
-              key: 'smartRecite',
-              title: 'ورتلناه ترتيلاً — تصحيح تلاوة بالذكاء الاصطناعي',
-              desc: 'سجّل تلاوتك واحصل على تحليل ذكي فوري لتصحيح أخطاء التجويد والنطق.',
             },
             {
               key: 'memorizationPlan',
@@ -263,7 +258,7 @@ export const translations = {
     hero: {
       title: 'SUKUN',
       subtitle: 'Qibla & Athan',
-      description: 'A calm spiritual experience — prayer times, Qibla direction, Quran Khatma tracking, AI recitation correction, and 20+ Islamic features all in one place.',
+      description: 'A calm spiritual experience — prayer times, Qibla direction, Quran Khatma tracking, and 20+ Islamic features all in one place.',
       downloadNow: 'Download Now',
       comingSoon: 'Coming Soon',
       joinUsers: 'Join thousands of users',
@@ -329,11 +324,6 @@ export const translations = {
               key: 'tafsir',
               title: 'Quran Tafsir',
               desc: 'Four trusted interpretations (Al-Muyassar, Jalalayn, Ibn Kathir, Al-Wasit) for every verse.',
-            },
-            {
-              key: 'smartRecite',
-              title: 'AI Recitation Correction',
-              desc: 'Record your recitation and get instant AI analysis to correct Tajweed and pronunciation mistakes.',
             },
             {
               key: 'memorizationPlan',
