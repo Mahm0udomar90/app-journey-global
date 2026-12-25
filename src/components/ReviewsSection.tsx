@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pause, Play, Quote, Star } from 'lucide-react';
+import { Pause, Play, Star } from 'lucide-react';
 import { Lang, t } from '@/lib/i18n';
 
 interface ReviewsSectionProps {
@@ -12,6 +12,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmou
 const PLAY_RATING = '4.8';
 
 // Real Google Play reviews, copied as written; "…" marks a shortened one.
+// All of these are 5-star reviews, and every card shows 5 stars, so add only 5-star ones here.
 // English versions of Arabic reviews are Google Play's own translations.
 const reviews: Record<Lang, { name: string; text: string }[]> = {
   ar: [
@@ -63,7 +64,11 @@ const ReviewsSection = ({ lang }: ReviewsSectionProps) => {
                   dir={isRtl ? 'rtl' : 'ltr'}
                   className="w-72 md:w-80 shrink-0 rounded-2xl bg-glass-premium p-6 flex flex-col gap-4 text-start"
                 >
-                  <Quote className="w-6 h-6 text-primary/50" aria-hidden="true" />
+                  <div role="img" aria-label={tr.fiveStars} className="flex gap-1 text-primary">
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <Star key={star} className="w-4 h-4 fill-current" aria-hidden="true" />
+                    ))}
+                  </div>
                   <p dir="auto" className="flex-1 text-base leading-relaxed text-foreground/85">{text}</p>
                   <p className="text-sm font-semibold text-primary"><bdi>{name}</bdi></p>
                 </li>
