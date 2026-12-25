@@ -17,6 +17,7 @@ const PLAY_RATING = '4.8';
 // English versions of Arabic reviews are Google Play's own translations.
 const reviews: Record<Lang, { name: string; date: string; text: string }[]> = {
   ar: [
+    { name: 'Ahmed O.', date: '2026-06-18', text: 'بعد التحديثات الاخيرة صار التطبيق موسوعة اسلامية متكاملة.. أفضل تطبيق في هذه الفئة.. لا يكتفي بالاذان والبوصلة انما يرسم خريطة لأقرب مسجد …' },
     { name: 'Alaa B.', date: '2026-05-30', text: 'ماشاء الله من أجمل واسهل برامج الآذان والقرآن والذكر' },
     { name: 'النجم النابض', date: '2026-07-23', text: 'التطبيق الصراحه فوق الممتاز و يستاهل اكتر من مليون نجمه تحفه بمعنى كلمه و مفهوش ولا غلطه انصح الجميع بتحميله ❤️ …' },
     { name: 'كريم ا.', date: '2026-05-05', text: 'جميل جدا ورائع جزاكم الله خيرا ونفع بكم' },
@@ -27,6 +28,7 @@ const reviews: Record<Lang, { name: string; date: string; text: string }[]> = {
     { name: 'Elhassan A.', date: '2026-11-30', text: 'perfect' },
   ],
   en: [
+    { name: 'Ahmed O.', date: '2026-06-18', text: "After recent updates, the app has become a comprehensive Islamic encyclopedia—the best app in its category. It doesn't just provide the call to prayer (Adhan) and a compass; it also maps the nearest mosque …" },
     { name: 'Adel F.', date: '2026-09-30', text: "Masha'Allah (God has willed it). A very good application. It is a companion for every Muslim in everything they need. May God place it on the scale of your good deeds." },
     { name: 'lion memo', date: '2026-04-27', text: 'Comprehensive in every way, may God grant you continued success, engineers! Thank you for your hard work and great effort, and may God reward you abundantly. ❤️' },
     { name: 'Elhassan A.', date: '2026-11-30', text: 'perfect' },
