@@ -1,36 +1,51 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useState } from 'react';
-import type { Lang } from '@/lib/i18n';
 import FloatingShare from "@/components/FloatingShare";
+import PageMeta from "@/components/PageMeta";
 import ScrollToHash from "@/components/ScrollToHash";
+import type { Lang } from "@/lib/i18n";
 import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
 
+// The router is added by main.tsx in the browser and by entry-server.tsx at build time
 const App = () => {
-  const [lang, setLang] = useState<Lang>('ar');
-  const toggleLang = () => setLang(prev => prev === 'ar' ? 'en' : 'ar');
+  const { pathname } = useLocation();
+  // The language comes from the address, so each language has pages search engines can find
+  const lang: Lang = /^\/en(\/|$)/.test(pathname) ? "en" : "ar";
+
+  const home = (
+    <>
+      <PageMeta page="home" lang={lang} />
+      <Index lang={lang} />
+    </>
+  );
+  const contact = (
+    <>
+      <PageMeta page="contact" lang={lang} />
+      <Contact lang={lang} />
+    </>
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
-          <ScrollToHash />
-          <Routes>
-            <Route path="/" element={<Index lang={lang} onToggleLang={toggleLang} />} />
-            <Route path="/contact" element={<Contact lang={lang} onToggleLang={toggleLang} />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <FloatingShare lang={lang} />
-        </BrowserRouter>
+        <ScrollToHash />
+        <Routes>
+          <Route path="/" element={home} />
+          <Route path="/en" element={home} />
+          <Route path="/contact" element={contact} />
+          <Route path="/en/contact" element={contact} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <FloatingShare lang={lang} />
       </TooltipProvider>
     </QueryClientProvider>
   );

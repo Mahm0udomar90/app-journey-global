@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { Lang, t } from '@/lib/i18n';
 
-import screenshot1 from '@/assets/screenshots/screenshot-1.jpg';
-import screenshot2 from '@/assets/screenshots/screenshot-2.jpg';
-import screenshot3 from '@/assets/screenshots/screenshot-3.jpg';
+import screenshot1 from '@/assets/screenshots/screenshot-1.webp';
+import screenshot2 from '@/assets/screenshots/screenshot-2.webp';
+import screenshot3 from '@/assets/screenshots/screenshot-3.webp';
 
 interface HeroSectionProps {
   lang: Lang;
@@ -14,6 +14,12 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmou
 
 // From the app's Google Play page (25 Dec 2026). Update when the numbers there change
 const PLAY_RATING = '4.8';
+
+// Scattered but fixed, so the built page and the browser draw the same stars
+const rand = (seed: number) => {
+  const x = Math.sin(seed * 127.1) * 43758.5453;
+  return Math.round((x - Math.floor(x)) * 1000) / 1000;
+};
 
 const HeroSection = ({ lang }: HeroSectionProps) => {
   const tr = t(lang);
@@ -35,12 +41,12 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
           key={i}
           className="absolute rounded-full bg-primary/50 animate-twinkle"
           style={{
-            width: `${1 + Math.random() * 2}px`,
-            height: `${1 + Math.random() * 2}px`,
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 6}s`,
-            animationDuration: `${2 + Math.random() * 4}s`,
+            width: `${1 + rand(i + 1) * 2}px`,
+            height: `${1 + rand(i + 1) * 2}px`,
+            top: `${(rand(i + 41) * 100).toFixed(1)}%`,
+            left: `${(rand(i + 81) * 100).toFixed(1)}%`,
+            animationDelay: `${(rand(i + 121) * 6).toFixed(2)}s`,
+            animationDuration: `${(2 + rand(i + 161) * 4).toFixed(2)}s`,
           }}
         />
       ))}
@@ -57,16 +63,16 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
 
       <div className="container relative mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Text content */}
+          {/* Text content: visible at once, without waiting for scripts */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className={`space-y-8 ${isRtl ? 'text-right' : 'text-left'}`}
           >
             <div className="space-y-3">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.6 }}
                 className="ornament-line"
@@ -77,12 +83,14 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                 </span>
               </motion.div>
 
-            <h1 className="text-6xl md:text-8xl font-black leading-[0.9] tracking-tight" style={{ color: 'hsl(43, 75%, 55%)' }}>
-                {tr.hero.title}
+              <h1 className="space-y-3">
+                <span className="block text-6xl md:text-8xl font-black leading-[0.9] tracking-tight" style={{ color: 'hsl(43, 75%, 55%)' }}>
+                  {tr.hero.title}
+                </span>{' '}
+                <span className="block text-2xl md:text-3xl text-secondary font-semibold">
+                  {tr.hero.subtitle}
+                </span>
               </h1>
-              <p className="text-2xl md:text-3xl text-secondary font-semibold">
-                {tr.hero.subtitle}
-              </p>
             </div>
 
             <p className="text-lg text-foreground/50 max-w-lg leading-relaxed font-light">
@@ -90,7 +98,7 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
             </p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
               className="flex flex-wrap gap-4 pt-2"
@@ -157,7 +165,9 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                   <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.4)] border border-border/20">
                     <img
                       src={screenshot2}
-                      alt="Ramadan Journey"
+                      alt={isRtl ? 'رحلة رمضان في تطبيق سكون' : 'Ramadan journey in the Sukun app'}
+                      width={576}
+                      height={1185}
                       className="w-36 md:w-44 h-auto object-cover"
                       loading="eager"
                     />
@@ -180,7 +190,10 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                   <div className="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.5)] border-2 border-primary/20 glow-gold">
                     <img
                       src={screenshot1}
-                      alt="Prayer Times"
+                      alt={isRtl ? 'مواقيت الصلاة والعد التنازلي للأذان في تطبيق سكون' : 'Prayer times and Athan countdown in the Sukun app'}
+                      width={576}
+                      height={1185}
+                      {...{ fetchpriority: 'high' }}
                       className="w-48 md:w-56 h-auto object-cover"
                       loading="eager"
                     />
@@ -202,7 +215,9 @@ const HeroSection = ({ lang }: HeroSectionProps) => {
                   <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.4)] border border-border/20">
                     <img
                       src={screenshot3}
-                      alt="Quran Reciters"
+                      alt={isRtl ? 'قراء القرآن الكريم في تطبيق سكون' : 'Quran reciters in the Sukun app'}
+                      width={576}
+                      height={1185}
                       className="w-36 md:w-44 h-auto object-cover"
                       loading="eager"
                     />

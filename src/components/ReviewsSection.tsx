@@ -96,7 +96,7 @@ const ReviewsSection = ({ lang }: ReviewsSectionProps) => {
                           <Star key={star} className="w-4 h-4 fill-current" aria-hidden="true" />
                         ))}
                       </span>
-                      <time dateTime={date} className="text-sm text-white/60">{formatDate(date)}</time>
+                      <time dateTime={date} suppressHydrationWarning className="text-sm text-white/60">{formatDate(date)}</time>
                     </span>
                     <span dir="auto" className="text-base leading-relaxed text-white/85">{text}</span>
                   </a>

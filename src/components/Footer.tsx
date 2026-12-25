@@ -63,7 +63,7 @@ const Footer = ({ lang }: FooterProps) => {
           ))}
         </div>
 
-        <p className="text-muted-foreground/60 text-xs tracking-wider">
+        <p suppressHydrationWarning className="text-muted-foreground/60 text-xs tracking-wider">
           © {new Date().getFullYear()} Sukun. {tr.footer.rights}.
         </p>
       </div>

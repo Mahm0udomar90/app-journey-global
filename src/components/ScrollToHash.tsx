@@ -3,10 +3,12 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 
 // React Router changes the URL without scrolling, so links such as /#features need this to reach their section
 const ScrollToHash = () => {
-  const { hash, key, pathname } = useLocation();
+  const { hash, key, pathname, state } = useLocation();
   const navigationType = useNavigationType();
 
   useEffect(() => {
+    // Switching language keeps the visitor where they were on the page
+    if (state?.keepScroll) return;
     if (hash) {
       // Wait for the phone menu to finish closing, because its animation cancels a smooth scroll
       const timer = window.setTimeout(() => {
@@ -18,7 +20,7 @@ const ScrollToHash = () => {
       window.scrollTo({ top: 0 });
     }
     // key changes on every click, so clicking the same link twice scrolls again
-  }, [hash, key, pathname, navigationType]);
+  }, [hash, key, pathname, state, navigationType]);
 
   return null;
 };

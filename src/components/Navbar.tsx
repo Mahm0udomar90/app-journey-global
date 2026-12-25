@@ -2,17 +2,21 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lang, t } from '@/lib/i18n';
 import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { pagePath } from '@/lib/seo';
 import sukunLogo from '@/assets/sukun-logo.png';
 
 interface NavbarProps {
   lang: Lang;
-  onToggleLang: () => void;
 }
 
-const Navbar = ({ lang, onToggleLang }: NavbarProps) => {
+const Navbar = ({ lang }: NavbarProps) => {
   const tr = t(lang);
   const isRtl = lang === 'ar';
+  const home = pagePath('home', lang);
+  const { pathname } = useLocation();
+  const otherLang = isRtl ? 'en' : 'ar';
+  const otherLangPath = pagePath(pathname.includes('/contact') ? 'contact' : 'home', otherLang);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -23,11 +27,11 @@ const Navbar = ({ lang, onToggleLang }: NavbarProps) => {
   }, []);
 
   const links = [
-    { href: '/#home', label: tr.nav.home },
-    { href: '/#features', label: tr.nav.features },
-    { href: '/#assistant', label: tr.assistant.title },
-    { href: '/#download', label: tr.nav.download },
-    { href: '/contact', label: tr.nav.contact || 'تواصل معنا' },
+    { href: `${home}#home`, label: tr.nav.home },
+    { href: `${home}#features`, label: tr.nav.features },
+    { href: `${home}#assistant`, label: tr.assistant.title },
+    { href: `${home}#download`, label: tr.nav.download },
+    { href: pagePath('contact', lang), label: tr.nav.contact || 'تواصل معنا' },
   ];
 
   return (
@@ -43,7 +47,7 @@ const Navbar = ({ lang, onToggleLang }: NavbarProps) => {
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link to={home} className="flex items-center gap-3 group">
           <div className="relative">
             <div className="absolute inset-0 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
             <img
@@ -74,16 +78,21 @@ const Navbar = ({ lang, onToggleLang }: NavbarProps) => {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={onToggleLang}
+          <Link
+            to={otherLangPath}
+            state={{ keepScroll: true }}
+            hrefLang={otherLang}
+            lang={otherLang}
             className="px-5 py-2 rounded-full border border-primary/20 text-primary text-sm font-semibold hover:bg-primary/10 transition-all duration-300"
           >
             {tr.nav.language}
-          </button>
+          </Link>
 
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={isRtl ? 'القائمة' : 'Menu'}
+            aria-expanded={mobileOpen}
             className="md:hidden text-foreground/70 hover:text-primary transition-colors"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

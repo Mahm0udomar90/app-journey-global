@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Lang, t } from '@/lib/i18n';
 import {
   Clock,
@@ -72,7 +72,6 @@ const FeaturesSection = ({ lang }: FeaturesSectionProps) => {
   const isRtl = lang === 'ar';
   const categories = tr.features.categories;
   const [activeCat, setActiveCat] = useState(0);
-  const current = categories[activeCat];
 
   return (
     <section id="features" className="py-28 relative" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -102,6 +101,7 @@ const FeaturesSection = ({ lang }: FeaturesSectionProps) => {
             <button
               key={cat.key}
               onClick={() => setActiveCat(i)}
+              aria-pressed={i === activeCat}
               className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 ${
                 i === activeCat
                   ? 'bg-primary/15 border-primary/40 text-primary shadow-[0_0_25px_hsl(43_75%_55%/0.15)]'
@@ -113,24 +113,20 @@ const FeaturesSection = ({ lang }: FeaturesSectionProps) => {
           ))}
         </div>
 
-        {/* Feature cards */}
-        <AnimatePresence mode="wait">
+        {/* Feature cards: all categories stay in the page so search engines can read them; only the chosen one shows */}
+        {categories.map((cat, catIndex) => (
           <motion.div
-            key={current.key}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            key={cat.key}
+            initial={false}
+            animate={catIndex === activeCat ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: catIndex === activeCat ? 0.4 : 0 }}
+            className={`${catIndex === activeCat ? 'grid' : 'hidden'} sm:grid-cols-2 lg:grid-cols-3 gap-5`}
           >
-            {current.items.map((feature, i) => {
-              const Icon = iconMap[current.key]?.[feature.key] ?? Sparkles;
+            {cat.items.map(feature => {
+              const Icon = iconMap[cat.key]?.[feature.key] ?? Sparkles;
               return (
-                <motion.div
+                <div
                   key={feature.key}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06, duration: 0.5 }}
                   className="group relative p-8 rounded-2xl bg-glass-premium hover:border-primary/20 transition-all duration-500"
                 >
                   {/* Hover glow */}
@@ -150,11 +146,11 @@ const FeaturesSection = ({ lang }: FeaturesSectionProps) => {
                     <h3 className="text-lg font-bold text-foreground mb-2">{feature.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">{feature.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </motion.div>
-        </AnimatePresence>
+        ))}
       </div>
     </section>
   );

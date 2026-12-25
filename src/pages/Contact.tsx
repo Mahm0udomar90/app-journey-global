@@ -12,10 +12,9 @@ const CONTACT_EMAIL = 'salam@sukunpray.com';
 
 interface ContactProps {
   lang: Lang;
-  onToggleLang: () => void;
 }
 
-export default function Contact({ lang, onToggleLang }: ContactProps) {
+export default function Contact({ lang }: ContactProps) {
   const ct = t(lang).contact;
   const isRtl = lang === 'ar';
 
@@ -46,15 +45,15 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
 
   return (
     <div className="min-h-screen bg-background" dir={isRtl ? 'rtl' : 'ltr'}>
-      <Navbar lang={lang} onToggleLang={onToggleLang} />
+      <Navbar lang={lang} />
       
       <div className="pt-24 py-12 px-4">
         <div className="max-w-2xl mx-auto">
           {/* App name and developer - REQUIRED for Google Play */}
           <div className="text-center mb-8 pb-6 border-b border-border/30">
-            <h1 className="text-2xl font-bold text-gradient-gold mb-1">
+            <p className="text-2xl font-bold text-gradient-gold mb-1">
               {isRtl ? 'سُكُونْ' : 'Sukun'}
-            </h1>
+            </p>
             <p className="text-sm text-muted-foreground">
               {isRtl ? 'القبلة والأذان' : 'Prayer Times & Qibla'}
             </p>
@@ -63,7 +62,7 @@ export default function Contact({ lang, onToggleLang }: ContactProps) {
             </p>
           </div>
 
-          <h2 className="text-3xl font-bold text-center mb-2">{ct.title}</h2>
+          <h1 className="text-3xl font-bold text-center mb-2">{ct.title}</h1>
           <p className="text-muted-foreground text-center mb-8">
             {ct.subtitle}
           </p>

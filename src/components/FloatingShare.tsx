@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link2, Share2, X as CloseIcon, MoreHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import { Lang, t } from '@/lib/i18n';
@@ -45,7 +45,8 @@ const FloatingShare = ({ lang }: FloatingShareProps) => {
   };
 
   // Opens the phone's own share menu (Instagram, Messenger, SMS...) where the browser supports it
-  const canShare = typeof navigator !== 'undefined' && 'share' in navigator;
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => setCanShare('share' in navigator), []);
   const nativeShare = () => {
     navigator.share({ title: tr.title, text: tr.text, url: SHARE_URL }).catch(() => undefined);
   };

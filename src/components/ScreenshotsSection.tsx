@@ -3,20 +3,20 @@ import { motion } from 'framer-motion';
 import { Lang, t } from '@/lib/i18n';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import screenshot1 from '@/assets/screenshots/screenshot-1.jpg';
-import screenshot2 from '@/assets/screenshots/screenshot-2.jpg';
-import screenshot3 from '@/assets/screenshots/screenshot-3.jpg';
-import screenshot4 from '@/assets/screenshots/screenshot-4.jpg';
-import screenshot5 from '@/assets/screenshots/screenshot-5.jpg';
-import screenshot6 from '@/assets/screenshots/screenshot-6.jpg';
-import screenshot7 from '@/assets/screenshots/screenshot-7.jpg';
-import screenshot8 from '@/assets/screenshots/screenshot-8.jpg';
-import screenshot9 from '@/assets/screenshots/screenshot-9.jpg';
-import screenshot10 from '@/assets/screenshots/screenshot-10.jpg';
-import screenshot11 from '@/assets/screenshots/screenshot-11.jpg';
-import screenshot12 from '@/assets/screenshots/screenshot-12.jpg';
-import screenshot13 from '@/assets/screenshots/screenshot-13.jpg';
-import screenshot14 from '@/assets/screenshots/screenshot-14.jpg';
+import screenshot1 from '@/assets/screenshots/screenshot-1.webp';
+import screenshot2 from '@/assets/screenshots/screenshot-2.webp';
+import screenshot3 from '@/assets/screenshots/screenshot-3.webp';
+import screenshot4 from '@/assets/screenshots/screenshot-4.webp';
+import screenshot5 from '@/assets/screenshots/screenshot-5.webp';
+import screenshot6 from '@/assets/screenshots/screenshot-6.webp';
+import screenshot7 from '@/assets/screenshots/screenshot-7.webp';
+import screenshot8 from '@/assets/screenshots/screenshot-8.webp';
+import screenshot9 from '@/assets/screenshots/screenshot-9.webp';
+import screenshot10 from '@/assets/screenshots/screenshot-10.webp';
+import screenshot11 from '@/assets/screenshots/screenshot-11.webp';
+import screenshot12 from '@/assets/screenshots/screenshot-12.webp';
+import screenshot13 from '@/assets/screenshots/screenshot-13.webp';
+import screenshot14 from '@/assets/screenshots/screenshot-14.webp';
 
 interface ScreenshotsSectionProps {
   lang: Lang;
@@ -46,6 +46,7 @@ const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
   const tr = t(lang);
   const isRtl = lang === 'ar';
   const [activeIndex, setActiveIndex] = useState(0);
+  const [spread, setSpread] = useState(200);
 
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -60,6 +61,7 @@ const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
       const section = sectionRef.current;
       const stage = stageRef.current;
       if (!section || !stage) return;
+      setSpread(window.innerWidth < 768 ? 100 : 200);
 
       const { top } = section.getBoundingClientRect();
       const distance = section.offsetHeight - stage.offsetHeight;
@@ -177,7 +179,7 @@ const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
                   className="absolute cursor-pointer"
                   onClick={() => goTo(i)}
                   animate={{
-                    x: wrappedOffset * (window.innerWidth < 768 ? 100 : 200),
+                    x: wrappedOffset * spread,
                     scale: isActive ? 1 : 0.75 - absOffset * 0.05,
                     zIndex: 10 - absOffset,
                     opacity: isActive ? 1 : 0.5 - absOffset * 0.15,
@@ -199,6 +201,8 @@ const ScreenshotsSection = ({ lang }: ScreenshotsSectionProps) => {
                     <img
                       src={shot.src}
                       alt={shot.alt[lang]}
+                      width={576}
+                      height={1185}
                       className="h-[min(395px,calc(100svh-310px))] md:h-[min(526px,calc(100svh-310px))] [@media(max-height:700px)]:h-[calc(100svh-235px)] [@media(max-height:480px)]:h-[calc(100svh-150px)] w-auto max-w-none rounded-3xl"
                     />
                   </div>

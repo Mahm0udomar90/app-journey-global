@@ -30,12 +30,9 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       # base_path is empty on a custom domain and /repo-name on github.io
-      - run: npx vite build --base="${{ steps.pages.outputs.base_path }}/"
-      # Lets /contact open directly, and sends unknown links to the app's own 404 page
-      - run: |
-          mkdir -p dist/contact
-          cp dist/index.html dist/contact/index.html
-          cp dist/index.html dist/404.html
+      - run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

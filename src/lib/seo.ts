@@ -1,0 +1,137 @@
+import type { Lang } from '@/lib/i18n';
+
+export const SITE_URL = 'https://sukunpray.com';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
+const COVER = `${SITE_URL}/sukun-cover.jpg`;
+
+export type PageKey = 'home' | 'contact';
+
+export const pagePath = (page: PageKey, lang: Lang) =>
+  `${lang === 'en' ? '/en' : ''}${page === 'contact' ? '/contact' : ''}/`;
+
+const meta: Record<PageKey, Record<Lang, { title: string; description: string }>> = {
+  home: {
+    ar: {
+      title: 'سكون: مواقيت الصلاة والقبلة والأذان والقرآن | تطبيق أندرويد',
+      description:
+        'حمّل تطبيق سُكُون مجانًا: مواقيت صلاة دقيقة، اتجاه القبلة، الأذان، القرآن الكريم، الأذكار، وختمة القرآن في تطبيق واحد لهواتف أندرويد.',
+    },
+    en: {
+      title: 'Sukun: Prayer Times, Qibla, Athan & Quran App for Android',
+      description:
+        'Download Sukun for free: accurate prayer times, Qibla direction, Athan, the Holy Quran, Azkar and Khatma tracking in one calm app for Android.',
+    },
+  },
+  contact: {
+    ar: {
+      title: 'تواصل معنا وحذف البيانات | تطبيق سكون',
+      description: 'تواصل مع فريق تطبيق سُكُون لأي سؤال أو اقتراح، أو اطلب حذف حسابك وبياناتك من التطبيق.',
+    },
+    en: {
+      title: 'Contact Us & Data Deletion | Sukun App',
+      description: 'Contact the Sukun app team with a question or suggestion, or ask to have your account and data deleted.',
+    },
+  },
+};
+
+const structuredData = (lang: Lang) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'SukunTeam',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+      email: 'salam@sukunpray.com',
+      sameAs: [
+        'https://www.facebook.com/profile.php?id=61582430369631',
+        'https://www.instagram.com/sukun.prayertimes',
+        'https://www.linkedin.com/company/sukun-prayer-times/',
+        'https://www.tiktok.com/@sukun.prayertimes',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'سكون',
+      alternateName: ['Sukun', 'سُكُون', 'sukunpray.com'],
+      url: `${SITE_URL}/`,
+      inLanguage: ['ar', 'en'],
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'MobileApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'Sukun – Prayer Times & Qibla',
+      alternateName: 'سُكُون | القبلة والأذان',
+      description: meta.home[lang].description,
+      operatingSystem: 'Android',
+      applicationCategory: 'LifestyleApplication',
+      url: `${SITE_URL}${pagePath('home', lang)}`,
+      downloadUrl: PLAY_STORE_URL,
+      sameAs: PLAY_STORE_URL,
+      image: COVER,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+});
+
+export const getMeta = (page: PageKey, lang: Lang) => ({
+  ...meta[page][lang],
+  canonical: `${SITE_URL}${pagePath(page, lang)}`,
+});
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** The <head> tags for one page, written into its HTML file at build time */
+export const headTags = (page: PageKey | 'notFound', lang: Lang) => {
+  if (page === 'notFound') {
+    return '<title>الصفحة غير موجودة | سكون</title>\n    <meta name="robots" content="noindex" />';
+  }
+
+  const { title, description, canonical } = getMeta(page, lang);
+  const abs = (l: Lang) => `${SITE_URL}${pagePath(page, l)}`;
+  const tags = [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
+    '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="ar" href="${abs('ar')}" />`,
+    `<link rel="alternate" hreflang="en" href="${abs('en')}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${abs('ar')}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:site_name" content="${lang === 'ar' ? 'سكون' : 'Sukun'}" />`,
+    `<meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}" />`,
+    `<meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_AR'}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:image" content="${COVER}" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${COVER}" />`,
+  ];
+  if (page === 'home') {
+    tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData(lang)).replace(/</g, '\\u003c')}</script>`);
+  }
+  return tags.join('\n    ');
+};
+
+export const sitemap = () => {
+  const pages: PageKey[] = ['home', 'contact'];
+  const langs: Lang[] = ['ar', 'en'];
+  const urls = pages.flatMap(page =>
+    langs.map(lang => {
+      const alt = [...langs.map(l => [l, l] as const), ['x-default', 'ar'] as const]
+        .map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${pagePath(page, l)}"/>`)
+        .join('\n');
+      return `  <url>\n    <loc>${SITE_URL}${pagePath(page, lang)}</loc>\n${alt}\n  </url>`;
+    }),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+};

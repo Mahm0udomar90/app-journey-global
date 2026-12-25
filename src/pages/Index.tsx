@@ -10,10 +10,9 @@ import Footer from '@/components/Footer';
 
 interface IndexProps {
   lang: Lang;
-  onToggleLang: () => void;
 }
 
-const Index = ({ lang, onToggleLang }: IndexProps) => {
+const Index = ({ lang }: IndexProps) => {
   return (
     <div className="min-h-screen bg-background grain relative lg:max-[1535px]:[&_section_.container]:px-20">
       {/* Ambient background effects */}
@@ -22,7 +21,7 @@ const Index = ({ lang, onToggleLang }: IndexProps) => {
         <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-accent/[0.03] blur-[120px]" />
       </div>
 
-      <Navbar lang={lang} onToggleLang={onToggleLang} />
+      <Navbar lang={lang} />
       <HeroSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
       <FeaturesSection lang={lang} />

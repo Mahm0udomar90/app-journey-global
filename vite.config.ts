@@ -5,7 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: "/", // أضف هذا السطر لحل مشكلة مسارات أصول البناء (Assets)
+  base: process.env.BASE_PATH || "/", // أضف هذا السطر لحل مشكلة مسارات أصول البناء (Assets)
   server: {
     host: "::",
     port: 8080,
@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
+  // Bundled into the build-time renderer, because Node cannot load it directly
+  ssr: { noExternal: ["react-router-dom"] },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
