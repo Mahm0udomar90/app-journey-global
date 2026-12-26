@@ -79,6 +79,7 @@ const SurahIndex = ({ lang, lastPage }: { lang: Lang; lastPage: number | null })
         ))}
       </ul>
       {!shown.length && <p className="px-5 py-12 text-center text-base text-[#B7CCBF]">{tr.noResults}</p>}
+      <p className="px-5 pt-8 text-center text-sm text-[#8FAE9C]">{tr.source}</p>
     </div>
   );
 };
