@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mahmoud.sukun",
+      "sha256_cert_fingerprints": [
+        "D2:EB:CD:DC:9C:F8:1E:2A:DA:FD:F0:EC:E4:6E:26:41:F5:88:F4:9E:36:97:14:FE:FE:2B:A3:CC:3C:47:A5:B6",
+        "43:F5:FB:5D:D3:84:3C:F5:9B:59:71:9E:05:5C:F0:06:8D:73:09:CC:69:D6:B7:C9:CD:0B:A3:AF:D1:54:20:76"
+      ]
+    }
+  }
+]
