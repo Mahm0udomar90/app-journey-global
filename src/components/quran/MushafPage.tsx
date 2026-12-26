@@ -12,9 +12,11 @@ interface MushafPageProps {
   current: boolean;
   highlight: Ayah | null;
   onAyah: (ayah: Ayah) => void;
+  /** Opens the "download the app" window */
+  onApp: () => void;
 }
 
-const MushafPage = ({ number, width, height, lang, current, highlight, onAyah }: MushafPageProps) => {
+const MushafPage = ({ number, width, height, lang, current, highlight, onAyah, onApp }: MushafPageProps) => {
   const tr = quranText[lang];
   const canvas = useRef<HTMLCanvasElement>(null);
   const placed = useRef<Placed[]>([]);
@@ -33,6 +35,14 @@ const MushafPage = ({ number, width, height, lang, current, highlight, onAyah }:
       live = false;
     };
   }, [number, attempt]);
+
+  // The internet came back
+  useEffect(() => {
+    if (!failed) return;
+    const again = () => setAttempt(n => n + 1);
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, [failed]);
 
   useEffect(() => {
     if (page && canvas.current) placed.current = drawPage(canvas.current, page, width, height, highlight);
@@ -66,14 +76,21 @@ const MushafPage = ({ number, width, height, lang, current, highlight, onAyah }:
           )}
         </>
       ) : failed ? (
-        <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center text-[#33281C]">
-          <p className="text-lg">{tr.failed}</p>
+        <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center text-[#33281C]">
+          <p className="max-w-xs text-lg leading-relaxed">{tr.failed}</p>
           <button
             type="button"
             onClick={() => setAttempt(n => n + 1)}
             className="min-h-11 rounded-xl bg-[#2E7D4F] px-6 text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#33281C]"
           >
             {tr.retry}
+          </button>
+          <button
+            type="button"
+            onClick={onApp}
+            className="min-h-11 rounded-xl px-4 text-base font-bold text-[#2E7D4F] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#33281C]"
+          >
+            {tr.wholeOffline}
           </button>
         </div>
       ) : (

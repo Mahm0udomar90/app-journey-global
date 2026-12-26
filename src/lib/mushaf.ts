@@ -38,6 +38,19 @@ const FILES = `${import.meta.env.BASE_URL}quran/`;
 // Changes when the files do, so browsers don't keep old ones
 const VERSION = '?v=1';
 
+/** Every file a page needs, its tafsir included: what is saved for reading without internet */
+export const pageFiles = (page: number) =>
+  [
+    `pages/${page}.json`,
+    `tafsir/${page}.json`,
+    `fonts/p${page}.woff2`,
+    'fonts/surah-names.woff2',
+    'ayah.webp',
+    'basmala.webp',
+    'surah.webp',
+    page === 1 ? 'frame1.webp' : 'frame2.webp',
+  ].map(path => `${FILES}${path}${VERSION}`);
+
 const once = <T>(load: (key: string) => Promise<T>) => {
   const kept = new Map<string, Promise<T>>();
   return (key: string) => {

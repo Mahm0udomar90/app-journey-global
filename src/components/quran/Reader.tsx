@@ -194,6 +194,7 @@ const Reader = ({ lang, page, onPage, onIndex }: ReaderProps) => {
                       current={n === page}
                       highlight={n === page ? menu ?? tafsir : null}
                       onAyah={setMenu}
+                      onApp={() => setApp(true)}
                     />
                   </div>
                 );

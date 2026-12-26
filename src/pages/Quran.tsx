@@ -4,6 +4,8 @@ import Reader from '@/components/quran/Reader';
 import SurahIndex from '@/components/quran/SurahIndex';
 import type { Lang } from '@/lib/i18n';
 import { PAGE_COUNT } from '@/lib/mushaf';
+import { savePages, saveReader } from '@/lib/quranOffline';
+import { pagePath } from '@/lib/seo';
 
 const LAST_PAGE = 'sukun-quran-page';
 
@@ -29,6 +31,17 @@ const Quran = ({ lang }: { lang: Lang }) => {
     } catch {
       // Storage is off: reading still works, only the last page isn't remembered
     }
+  }, [page]);
+
+  // For reading without internet: the site's own page once it has settled, and the mushaf pages as they are read
+  useEffect(() => {
+    const timer = window.setTimeout(() => saveReader(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${pagePath('quran', lang)}`), 3000);
+    return () => window.clearTimeout(timer);
+  }, [lang]);
+  useEffect(() => {
+    if (!page) return;
+    const timer = window.setTimeout(() => savePages(page), 1000);
+    return () => window.clearTimeout(timer);
   }, [page]);
 
   const onPage = useCallback((n: number) => setParams({ page: String(n) }, { replace: true }), [setParams]);
