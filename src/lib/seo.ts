@@ -5,7 +5,7 @@ import { gregorianYear } from '@/lib/ramadanText';
 
 export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
-const COVER = `${SITE_URL}/sukun-cover.jpg`;
+const COVER = `${SITE_URL}/sukun-share.jpg`;
 
 type StaticPage = 'home' | 'contact' | 'recitations' | 'quran';
 export type PageKey = StaticPage | 'ramadan' | `ramadan/${string}`;
