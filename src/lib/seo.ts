@@ -7,11 +7,11 @@ export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 const COVER = `${SITE_URL}/sukun-cover.jpg`;
 
-type StaticPage = 'home' | 'contact' | 'recitations';
+type StaticPage = 'home' | 'contact' | 'recitations' | 'quran';
 export type PageKey = StaticPage | 'ramadan' | `ramadan/${string}`;
 
 /** Every page of the site: the build writes each one in both languages */
-export const PAGES: PageKey[] = ['home', 'contact', 'recitations', ...CITIES.map(({ slug }) => ramadanPage(slug))];
+export const PAGES: PageKey[] = ['home', 'contact', 'recitations', 'quran', ...CITIES.map(({ slug }) => ramadanPage(slug))];
 
 export const pagePath = (page: PageKey, lang: Lang) =>
   `${lang === 'en' ? '/en' : ''}${page === 'home' ? '' : `/${page}`}/`;
@@ -44,6 +44,16 @@ const meta: Record<StaticPage, Record<Lang, { title: string; description: string
     en: {
       title: 'Contact Us & Data Deletion | Sukun App',
       description: 'Contact the Sukun app team with a question or suggestion, or ask to have your account and data deleted.',
+    },
+  },
+  quran: {
+    ar: {
+      title: 'قراءة القرآن الكريم مكتوبًا | المصحف الشريف مع التفسير | سكون',
+      description: 'اقرأ المصحف الشريف كاملًا أونلاين مجانًا: 604 صفحات من مصحف المدينة، وفهرس السور الـ 114، وتفسير ابن كثير لكل آية.',
+    },
+    en: {
+      title: 'Read the Quran Online | Madinah Mushaf with Tafsir | Sukun',
+      description: 'Read the whole Quran online for free: the 604 pages of the Madinah Mushaf, an index of all 114 surahs and Tafsir Ibn Kathir in Arabic.',
     },
   },
   recitations: {

@@ -14,6 +14,7 @@ import { useSeason } from "@/lib/season";
 import Index from "./pages/Index.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Quran from "./pages/Quran.tsx";
 import Ramadan from "./pages/Ramadan.tsx";
 import Recitations from "./pages/Recitations.tsx";
 
@@ -63,13 +64,22 @@ const App = () => {
     </>
   );
 
+  const quran = (
+    <>
+      <PageMeta page="quran" lang={lang} />
+      <Quran lang={lang} />
+    </>
+  );
+  // The mushaf fills the screen by itself
+  const isQuran = /\/quran\/?$/.test(pathname);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
         <ScrollToHash />
-        {isRamadan && <RamadanDecor />}
+        {isRamadan && !isQuran && <RamadanDecor />}
         <Routes>
           <Route path="/" element={home} />
           <Route path="/en" element={home} />
@@ -79,9 +89,11 @@ const App = () => {
           <Route path="/en/ramadan/:city?" element={<RamadanRoute lang={lang} />} />
           <Route path="/recitations" element={recitations} />
           <Route path="/en/recitations" element={recitations} />
+          <Route path="/quran" element={quran} />
+          <Route path="/en/quran" element={quran} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <FloatingShare lang={lang} desktopOnly={pathname.includes("/ramadan")} />
+        {!isQuran && <FloatingShare lang={lang} desktopOnly={pathname.includes("/ramadan")} />}
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -28,6 +28,7 @@ const Navbar = ({ lang }: NavbarProps) => {
   const links = [
     { href: `${home}#home`, label: tr.nav.home },
     { href: `${home}#features`, label: tr.nav.features },
+    { href: pagePath('quran', lang), label: tr.nav.quran },
     { href: pagePath('recitations', lang), label: tr.nav.recitations },
     { href: pagePath('ramadan', lang), label: tr.nav.ramadan },
     { href: `${home}#assistant`, label: tr.assistant.title },
