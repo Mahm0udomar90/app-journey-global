@@ -16,6 +16,7 @@ import Index from "./pages/Index.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import Articles from "./pages/Articles.tsx";
 import Contact from "./pages/Contact.tsx";
+import Hajj from "./pages/Hajj.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Quran from "./pages/Quran.tsx";
 import Ramadan from "./pages/Ramadan.tsx";
@@ -106,6 +107,9 @@ const App = () => {
           <Route path="/en/recitations" element={recitations} />
           <Route path="/quran" element={quran} />
           <Route path="/en/quran" element={quran} />
+          {["/hajj", "/en/hajj"].map(path => (
+            <Route key={path} path={path} element={<><PageMeta page="hajj" lang={lang} /><Hajj lang={lang} /></>} />
+          ))}
           <Route path="/articles" element={<><PageMeta page="articles" lang="ar" /><Articles /></>} />
           <Route path="/articles/:slug" element={<ArticleRoute />} />
           <Route path="*" element={<NotFound />} />

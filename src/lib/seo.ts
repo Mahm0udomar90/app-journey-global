@@ -8,12 +8,12 @@ export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 const COVER = `${SITE_URL}/sukun-share.jpg`;
 
-type StaticPage = 'home' | 'contact' | 'recitations' | 'quran';
+type StaticPage = 'home' | 'contact' | 'recitations' | 'quran' | 'hajj';
 export type PageKey = StaticPage | 'articles' | `articles/${string}` | 'ramadan' | `ramadan/${string}`;
 
 /** Every page of the site: the build writes each one in its languages */
 export const PAGES: PageKey[] = [
-  'home', 'contact', 'recitations', 'quran',
+  'home', 'contact', 'recitations', 'quran', 'hajj',
   ...CITIES.map(({ slug }) => ramadanPage(slug)),
   'articles', ...ARTICLES.map(({ slug }) => articlePage(slug)),
 ];
@@ -63,6 +63,16 @@ const meta: Record<StaticPage, Record<Lang, { title: string; description: string
     en: {
       title: 'Read the Quran Online | Madinah Mushaf with Tafsir | Sukun',
       description: 'Read the whole Quran online for free: the 604 pages of the Madinah Mushaf, an index of all 114 surahs and Tafsir Ibn Kathir in Arabic.',
+    },
+  },
+  hajj: {
+    ar: {
+      title: 'مناسك العمرة والحج خطوة بخطوة | التمتع والقران والإفراد | سكون',
+      description: 'خطوات العمرة بالترتيب، وأيام الحج من 8 إلى 13 ذي الحجة للمتمتع والقارن والمفرد، في مسار مرسوم. والشرح والأدعية والعدّادات في التطبيق.',
+    },
+    en: {
+      title: "Umrah and Hajj Step by Step | Tamattu', Qiran, Ifrad | Sukun",
+      description: 'The steps of umrah in order and the days of hajj from 8 to 13 Dhul-Hijjah, for each type of hajj. Full guidance and counters are in the app.',
     },
   },
   recitations: {

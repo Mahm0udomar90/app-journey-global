@@ -1,6 +1,7 @@
 import { Lang } from '@/lib/i18n';
 import { useSeason } from '@/lib/season';
 import Navbar from '@/components/Navbar';
+import HajjSection from '@/components/HajjSection';
 import HeroSection from '@/components/HeroSection';
 import SeasonSection from '@/components/SeasonSection';
 import SalawatSection from '@/components/SalawatSection';
@@ -35,6 +36,8 @@ const Index = ({ lang }: IndexProps) => {
           <SeasonSection lang={lang} season={season} />
         </>
       )}
+      <div className="section-divider mx-auto max-w-4xl" />
+      <HajjSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
       <SalawatSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
