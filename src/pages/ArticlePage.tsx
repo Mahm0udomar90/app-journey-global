@@ -4,10 +4,9 @@ import ArticleCards from '@/components/ArticleCards';
 import { KhatmaTool, NightTool } from '@/components/ArticleTools';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import StoreButtons from '@/components/StoreButtons';
 import { ARTICLES, articleDate, type Article, type Block } from '@/lib/articles';
 import { pagePath } from '@/lib/seo';
-
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 
 /** **bold**, and [2] as a link to the second source */
 const Text = ({ children }: { children: string }) => (
@@ -104,14 +103,7 @@ const ArticlePage = ({ article }: { article: Article }) => {
 
           <aside className="mt-10 rounded-3xl border border-primary/30 bg-card p-6 text-center sm:p-8">
             <p className="leading-[1.9]">{article.app}</p>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-14 items-center rounded-2xl bg-primary px-6 py-2 text-xl leading-[1.6] font-bold text-primary-foreground transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
-            >
-              حمّل سُكُون مجانًا من Google Play
-            </a>
+            <StoreButtons lang="ar" className="mx-auto mt-5 max-w-lg flex-col sm:flex-row" />
           </aside>
         </article>
 
