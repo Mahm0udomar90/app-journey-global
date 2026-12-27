@@ -7,6 +7,7 @@ import SalawatSection from '@/components/SalawatSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import ScreenshotsSection from '@/components/ScreenshotsSection';
 import ReviewsSection from '@/components/ReviewsSection';
+import ArticlesSection from '@/components/ArticlesSection';
 import AssistantSection from '@/components/AssistantSection';
 import DownloadSection from '@/components/DownloadSection';
 import Footer from '@/components/Footer';
@@ -46,6 +47,12 @@ const Index = ({ lang }: IndexProps) => {
       <AssistantSection lang={lang} />
       <div className="section-divider mx-auto max-w-4xl" />
       <DownloadSection lang={lang} />
+      {lang === 'ar' && (
+        <>
+          <div className="section-divider mx-auto max-w-4xl" />
+          <ArticlesSection />
+        </>
+      )}
       <Footer lang={lang} />
     </div>
   );

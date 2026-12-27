@@ -1,3 +1,4 @@
+import { ARTICLES, articleOf, articlePage, type Article } from '@/lib/articles';
 import { BUILD_DAY, ramadanOn, type Ramadan } from '@/lib/hijri';
 import type { Lang } from '@/lib/i18n';
 import { CITIES, ramadanPage } from '@/lib/ramadan';
@@ -8,10 +9,17 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmou
 const COVER = `${SITE_URL}/sukun-share.jpg`;
 
 type StaticPage = 'home' | 'contact' | 'recitations' | 'quran';
-export type PageKey = StaticPage | 'ramadan' | `ramadan/${string}`;
+export type PageKey = StaticPage | 'articles' | `articles/${string}` | 'ramadan' | `ramadan/${string}`;
 
-/** Every page of the site: the build writes each one in both languages */
-export const PAGES: PageKey[] = ['home', 'contact', 'recitations', 'quran', ...CITIES.map(({ slug }) => ramadanPage(slug))];
+/** Every page of the site: the build writes each one in its languages */
+export const PAGES: PageKey[] = [
+  'home', 'contact', 'recitations', 'quran',
+  ...CITIES.map(({ slug }) => ramadanPage(slug)),
+  'articles', ...ARTICLES.map(({ slug }) => articlePage(slug)),
+];
+
+/** The articles are in Arabic only */
+export const langsOf = (page: PageKey): Lang[] => (page.startsWith('articles') ? ['ar'] : ['ar', 'en']);
 
 export const pagePath = (page: PageKey, lang: Lang) =>
   `${lang === 'en' ? '/en' : ''}${page === 'home' ? '' : `/${page}`}/`;
@@ -19,6 +27,7 @@ export const pagePath = (page: PageKey, lang: Lang) =>
 /** The same page in the other language */
 export const otherLanguagePath = (pathname: string) => {
   const path = pathname.replace(/\/*$/, '/');
+  if (path.startsWith('/articles/')) return '/en/';
   return /^\/en\//.test(path) ? path.slice(3) : `/en${path}`;
 };
 
@@ -134,11 +143,56 @@ const ramadanMeta = (page: PageKey, lang: Lang, ramadan: Ramadan) => {
   };
 };
 
+const articlesMeta = {
+  title: 'مقالات إسلامية: الصلاة والقبلة والقرآن ورمضان | سكون',
+  description: 'مقالات قصيرة بمصادرها: حساب مواقيت الصلاة، واتجاه القبلة بالهاتف، والثلث الأخير من الليل، وختم القرآن، والاستعداد لرمضان.',
+};
+
+const pageMeta = (page: PageKey, lang: Lang, day: number) => {
+  if (page in meta) return meta[page as StaticPage][lang];
+  if (page === 'articles') return articlesMeta;
+  const article = articleOf(page);
+  if (article) return { title: article.seoTitle, description: article.description };
+  return ramadanMeta(page, lang, ramadanOn(day));
+};
+
 /** The Ramadan pages name the coming year: the build day's in the written file, today's in the browser */
 export const getMeta = (page: PageKey, lang: Lang, day = BUILD_DAY) => ({
-  ...(page in meta ? meta[page as StaticPage][lang] : ramadanMeta(page, lang, ramadanOn(day))),
+  ...pageMeta(page, lang, day),
   canonical: `${SITE_URL}${pagePath(page, lang)}`,
 });
+
+const articleData = (article: Article) => {
+  const url = `${SITE_URL}${pagePath(articlePage(article.slug), 'ar')}`;
+  const crumb = (position: number, name: string, item: string) => ({ '@type': 'ListItem', position, name, item });
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: article.title,
+        description: article.description,
+        inLanguage: 'ar',
+        datePublished: article.published,
+        mainEntityOfPage: url,
+        image: COVER,
+        author: { '@type': 'Organization', name: 'فريق سكون', url: `${SITE_URL}/` },
+        publisher: { '@type': 'Organization', name: 'سكون', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
+        citation: article.sources.map(source => source.url),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          crumb(1, 'سكون', `${SITE_URL}/`),
+          crumb(2, 'المقالات', `${SITE_URL}${pagePath('articles', 'ar')}`),
+          crumb(3, article.title, url),
+        ],
+      },
+    ],
+  };
+};
+
+const jsonLd = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -149,19 +203,25 @@ export const headTags = (page: PageKey | 'notFound', lang: Lang) => {
   }
 
   const { title, description, canonical } = getMeta(page, lang);
+  const article = articleOf(page);
+  const both = langsOf(page).length > 1;
   const abs = (l: Lang) => `${SITE_URL}${pagePath(page, l)}`;
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     '<meta name="robots" content="index, follow, max-image-preview:large" />',
     `<link rel="canonical" href="${canonical}" />`,
-    `<link rel="alternate" hreflang="ar" href="${abs('ar')}" />`,
-    `<link rel="alternate" hreflang="en" href="${abs('en')}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${abs('ar')}" />`,
-    '<meta property="og:type" content="website" />',
+    ...(both
+      ? [
+          `<link rel="alternate" hreflang="ar" href="${abs('ar')}" />`,
+          `<link rel="alternate" hreflang="en" href="${abs('en')}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${abs('ar')}" />`,
+        ]
+      : []),
+    `<meta property="og:type" content="${article ? 'article' : 'website'}" />`,
     `<meta property="og:site_name" content="${lang === 'ar' ? 'سكون' : 'Sukun'}" />`,
     `<meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}" />`,
-    `<meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_AR'}" />`,
+    ...(both ? [`<meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_AR'}" />`] : []),
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
@@ -173,21 +233,22 @@ export const headTags = (page: PageKey | 'notFound', lang: Lang) => {
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${COVER}" />`,
   ];
-  if (page === 'home') {
-    tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData(lang)).replace(/</g, '\\u003c')}</script>`);
-  }
+  if (page === 'home') tags.push(jsonLd(structuredData(lang)));
+  if (article) tags.push(jsonLd(articleData(article)));
   return tags.join('\n    ');
 };
 
 export const sitemap = () => {
-  const langs: Lang[] = ['ar', 'en'];
-  const urls = PAGES.flatMap(page =>
-    langs.map(lang => {
+  const urls = PAGES.flatMap(page => {
+    const langs = langsOf(page);
+    return langs.map(lang => {
+      const loc = `    <loc>${SITE_URL}${pagePath(page, lang)}</loc>`;
+      if (langs.length < 2) return `  <url>\n${loc}\n  </url>`;
       const alt = [...langs.map(l => [l, l] as const), ['x-default', 'ar'] as const]
         .map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${pagePath(page, l)}"/>`)
         .join('\n');
-      return `  <url>\n    <loc>${SITE_URL}${pagePath(page, lang)}</loc>\n${alt}\n  </url>`;
-    }),
-  );
+      return `  <url>\n${loc}\n${alt}\n  </url>`;
+    });
+  });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 };

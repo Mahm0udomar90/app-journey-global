@@ -9,9 +9,12 @@ import PageMeta from "@/components/PageMeta";
 import RamadanDecor from "@/components/RamadanDecor";
 import ScrollToHash from "@/components/ScrollToHash";
 import type { Lang } from "@/lib/i18n";
+import { ARTICLES, articlePage } from "@/lib/articles";
 import { CITIES, ramadanPage } from "@/lib/ramadan";
 import { useSeason } from "@/lib/season";
 import Index from "./pages/Index.tsx";
+import ArticlePage from "./pages/ArticlePage.tsx";
+import Articles from "./pages/Articles.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Quran from "./pages/Quran.tsx";
@@ -28,6 +31,18 @@ const RamadanRoute = ({ lang }: { lang: Lang }) => {
     <>
       <PageMeta page={ramadanPage(city.slug)} lang={lang} />
       <Ramadan lang={lang} city={city} />
+    </>
+  );
+};
+
+const ArticleRoute = () => {
+  const { slug } = useParams();
+  const article = ARTICLES.find(a => a.slug === slug);
+  if (!article) return <NotFound />;
+  return (
+    <>
+      <PageMeta page={articlePage(article.slug)} lang="ar" />
+      <ArticlePage key={article.slug} article={article} />
     </>
   );
 };
@@ -91,6 +106,8 @@ const App = () => {
           <Route path="/en/recitations" element={recitations} />
           <Route path="/quran" element={quran} />
           <Route path="/en/quran" element={quran} />
+          <Route path="/articles" element={<><PageMeta page="articles" lang="ar" /><Articles /></>} />
+          <Route path="/articles/:slug" element={<ArticleRoute />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         {!isQuran && <FloatingShare lang={lang} desktopOnly={pathname.includes("/ramadan")} />}
