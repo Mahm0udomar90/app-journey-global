@@ -224,6 +224,10 @@ export const translations = {
     },
     footer: {
       rights: 'جميع الحقوق محفوظة',
+      privacy: 'سياسة الخصوصية',
+      terms: 'شروط الاستخدام',
+      privacyTitle: 'سياسة الخصوصية لتطبيق سُكون',
+      termsTitle: 'شروط استخدام تطبيق سُكون',
     },
     contact: {
       title: 'تواصل معنا',
@@ -469,6 +473,10 @@ export const translations = {
     },
     footer: {
       rights: 'All rights reserved',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Use',
+      privacyTitle: 'Privacy Policy for Sukun',
+      termsTitle: 'Terms of Use for Sukun',
     },
     contact: {
       title: 'Contact Us',

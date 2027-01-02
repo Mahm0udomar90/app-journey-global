@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { Lang, t } from '@/lib/i18n';
+import { pagePath } from '@/lib/seo';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import sukunLogo from '@/assets/sukun-logo.png';
 
@@ -62,6 +64,14 @@ const Footer = ({ lang }: FooterProps) => {
             </a>
           ))}
         </div>
+
+        <nav className="flex flex-wrap justify-center gap-x-6 text-sm text-muted-foreground">
+          {(['privacy', 'terms'] as const).map(page => (
+            <Link key={page} to={pagePath(page, lang)} className="py-2 transition-colors hover:text-primary">
+              {tr.footer[page]}
+            </Link>
+          ))}
+        </nav>
 
         <p suppressHydrationWarning className="text-muted-foreground/60 text-xs tracking-wider">
           © {new Date().getFullYear()} Sukun. {tr.footer.rights}.

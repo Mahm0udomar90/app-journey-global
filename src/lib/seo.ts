@@ -8,12 +8,12 @@ export const SITE_URL = 'https://sukunpray.com';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mahmoud.sukun';
 const COVER = `${SITE_URL}/sukun-share.jpg`;
 
-type StaticPage = 'home' | 'contact' | 'recitations' | 'quran' | 'hajj';
+type StaticPage = 'home' | 'contact' | 'recitations' | 'quran' | 'hajj' | 'privacy' | 'terms';
 export type PageKey = StaticPage | 'articles' | `articles/${string}` | 'ramadan' | `ramadan/${string}`;
 
 /** Every page of the site: the build writes each one in its languages */
 export const PAGES: PageKey[] = [
-  'home', 'contact', 'recitations', 'quran', 'hajj',
+  'home', 'contact', 'recitations', 'quran', 'hajj', 'privacy', 'terms',
   ...CITIES.map(({ slug }) => ramadanPage(slug)),
   'articles', ...ARTICLES.map(({ slug }) => articlePage(slug)),
 ];
@@ -73,6 +73,26 @@ const meta: Record<StaticPage, Record<Lang, { title: string; description: string
     en: {
       title: "Umrah and Hajj Step by Step | Tamattu', Qiran, Ifrad | Sukun",
       description: 'The steps of umrah in order and the days of hajj from 8 to 13 Dhul-Hijjah, for each type of hajj. Full guidance and counters are in the app.',
+    },
+  },
+  privacy: {
+    ar: {
+      title: 'سياسة الخصوصية | تطبيق سكون',
+      description: 'البيانات التي يستخدمها تطبيق سُكون، وما يخرج من جهازك ومن يستلمه، ومدة الاحتفاظ به، وكيف تحذف حسابك وبياناتك.',
+    },
+    en: {
+      title: 'Privacy Policy | Sukun App',
+      description: 'What data the Sukun app uses, what leaves your device and who receives it, how long it is kept, and how to delete it.',
+    },
+  },
+  terms: {
+    ar: {
+      title: 'شروط الاستخدام | تطبيق سكون',
+      description: 'شروط استخدام تطبيق سُكون: المواقيت والقبلة، والمساعد الإسلامي، واشتراك سُكون PRO والإلغاء والاسترداد، والختمة الجماعية.',
+    },
+    en: {
+      title: 'Terms of Use | Sukun App',
+      description: 'Terms of use for the Sukun app: prayer times and Qibla, the Islamic assistant, Sukun PRO, cancelling and refunds, and group khatmahs.',
     },
   },
   recitations: {

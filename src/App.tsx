@@ -17,6 +17,7 @@ import ArticlePage from "./pages/ArticlePage.tsx";
 import Articles from "./pages/Articles.tsx";
 import Contact from "./pages/Contact.tsx";
 import Hajj from "./pages/Hajj.tsx";
+import Legal from "./pages/Legal.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Quran from "./pages/Quran.tsx";
 import Ramadan from "./pages/Ramadan.tsx";
@@ -110,6 +111,11 @@ const App = () => {
           {["/hajj", "/en/hajj"].map(path => (
             <Route key={path} path={path} element={<><PageMeta page="hajj" lang={lang} /><Hajj lang={lang} /></>} />
           ))}
+          {(["privacy", "terms"] as const).flatMap(page =>
+            [`/${page}`, `/en/${page}`].map(path => (
+              <Route key={path} path={path} element={<><PageMeta page={page} lang={lang} /><Legal page={page} lang={lang} /></>} />
+            )),
+          )}
           <Route path="/articles" element={<><PageMeta page="articles" lang="ar" /><Articles /></>} />
           <Route path="/articles/:slug" element={<ArticleRoute />} />
           <Route path="*" element={<NotFound />} />

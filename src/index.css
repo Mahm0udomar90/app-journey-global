@@ -398,3 +398,16 @@ html.ramadan main {
     display: none;
   }
 }
+
+/* The privacy policy and the terms of use (legal.json) */
+.legal { line-height: 1.9; overflow-wrap: break-word; color: hsl(var(--foreground) / 0.85); }
+.legal h2 { margin: 2.5rem 0 0.5rem; font-size: 1.3rem; font-weight: 700; color: hsl(var(--primary)); }
+.legal p { margin: 0.75rem 0; }
+.legal ul { list-style: disc; margin: 0.75rem 0; padding-inline-start: 1.4rem; }
+.legal ul ul { list-style: circle; }
+.legal li { margin: 0.5rem 0; }
+.legal strong { color: hsl(var(--foreground)); }
+.legal a { color: hsl(var(--primary)); text-decoration: underline; overflow-wrap: anywhere; }
+.legal table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.95rem; }
+.legal th, .legal td { border: 1px solid hsl(var(--border)); padding: 0.55rem 0.7rem; text-align: start; vertical-align: top; }
+.legal th { color: hsl(var(--primary)); }
